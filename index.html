@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER STUDIO — локальный софт для бизнеса, приватности и игр</title>
+<meta name="description" content="Aether Studio: ASB — учёт для малого бизнеса, Fitz — настольный ИИ-ассистент, Aether Sentinel — сканер сети, Ghost Browser — почти невидимый браузер, PURGATORY — рогалик.">
+<meta name="theme-color" content="#04060b">
+<meta property="og:title" content="AETHER STUDIO">
+<meta property="og:description" content="Продукты для бизнеса, приватности и игр. Локально, с тестами и CI.">
+<meta property="og:image" content="assets/asb-hero.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 9h9l-7 6 3 10-8-6-8 6 3-10-7-6h9z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+:root {
+    --bg: #04060b;
+    --bg2: #070c14;
+    --panel: rgba(9, 17, 28, .74);
+    --panel-solid: #0a1220;
+    --line: rgba(34, 211, 238, .22);
+    --line-strong: rgba(34, 211, 238, .55);
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --pink: #f472b6;
+    --green: #34d399;
+    --text: #d7e3f4;
+    --muted: #7488a3;
+    --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ——— фон: сетка, свечения, сканлайны ——— */
+.bg-grid, .bg-glow, .bg-scan {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.bg-grid {
+    background-image:
+        linear-gradient(rgba(34, 211, 238, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, .05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+}
+.bg-glow {
+    background:
+        radial-gradient(600px 400px at 12% -5%, rgba(34, 211, 238, .16), transparent 70%),
+        radial-gradient(700px 500px at 88% 8%, rgba(167, 139, 250, .14), transparent 70%),
+        radial-gradient(900px 600px at 50% 108%, rgba(244, 114, 182, .10), transparent 70%);
+}
+.bg-scan {
+    background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px);
+    opacity: .7;
+}
+
+/* ——— шапка ——— */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(10px);
+    background: rgba(4, 6, 11, .82);
+    border-bottom: 1px solid var(--line);
+}
+.bar {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    font-size: .92em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.brand svg { width: 26px; height: 26px; flex: none; filter: drop-shadow(0 0 6px rgba(34, 211, 238, .8)); }
+.brand span { color: var(--cyan); }
+nav { display: flex; gap: 4px; margin-left: auto; }
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 12px;
+    font-size: .84em;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition: .2s;
+}
+nav a:hover { color: var(--cyan); border-color: var(--line); background: rgba(34, 211, 238, .06); }
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .78em;
+    color: var(--muted);
+    letter-spacing: .1em;
+    white-space: nowrap;
+}
+.dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* ——— общие блоки ——— */
+main { position: relative; z-index: 1; }
+section { max-width: 1220px; margin: 0 auto; padding: 84px 22px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px; flex-wrap: wrap; }
+.sec-num { color: var(--cyan); font-size: .8em; letter-spacing: .2em; }
+h2 {
+    font-size: clamp(1.4em, 3.4vw, 2.1em);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.sec-head p { color: var(--muted); font-size: .88em; max-width: 620px; }
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    position: relative;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.panel::before, .panel::after {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 1px solid var(--cyan);
+    opacity: .7;
+}
+.panel::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+.panel::after { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+
+/* ——— hero ——— */
+.hero { padding-top: 96px; padding-bottom: 60px; }
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--line-strong);
+    color: var(--cyan);
+    padding: 6px 14px;
+    font-size: .76em;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    background: rgba(34, 211, 238, .06);
+}
+h1 {
+    font-size: clamp(2.1em, 7.2vw, 4.4em);
+    line-height: 1.02;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    margin: 22px 0 10px;
+    font-weight: 700;
+    position: relative;
+}
+h1 .glitch { color: #fff; text-shadow: 0 0 24px rgba(34, 211, 238, .35); }
+h1 .glitch::before, h1 .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    clip-path: inset(0 0 0 0);
+    opacity: .85;
+}
+h1 .glitch::before { color: var(--pink); animation: glitch-a 3.6s infinite steps(2, end); }
+h1 .glitch::after { color: var(--cyan); animation: glitch-b 4.2s infinite steps(2, end); }
+@keyframes glitch-a {
+    0%, 92%, 100% { transform: none; clip-path: inset(0 0 0 0); }
+    93% { transform: translate(-3px, 1px); clip-path: inset(12% 0 62% 0); }
+    96% { transform: translate(3px, -1px); clip-path: inset(58% 0 18% 0); }
+}
+@keyframes glitch-b {
+    0%, 94%, 100% { transform: none; clip-path: inset(0 0 0 0); }
+    95% { transform: translate(2px, 1px); clip-path: inset(38% 0 34% 0); }
+    98% { transform: translate(-2px, -1px); clip-path: inset(6% 0 74% 0); }
+}
+.typed {
+    color: var(--cyan);
+    font-size: clamp(.95em, 2.1vw, 1.15em);
+    min-height: 1.8em;
+    letter-spacing: .02em;
+}
+.typed::after {
+    content: '▌';
+    animation: blink 1s steps(2, start) infinite;
+    color: var(--violet);
+}
+@keyframes blink { 50% { opacity: 0; } }
+.lead { color: var(--muted); max-width: 680px; margin-top: 18px; font-size: .96em; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-size: .86em;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid var(--line-strong);
+    color: var(--cyan);
+    background: rgba(34, 211, 238, .07);
+    transition: .22s;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.btn:hover { background: rgba(34, 211, 238, .16); transform: translateY(-2px); }
+.btn.alt { border-color: rgba(167, 139, 250, .5); color: var(--violet); background: rgba(167, 139, 250, .08); }
+.btn.alt:hover { background: rgba(167, 139, 250, .18); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 44px; }
+.stat { padding: 18px; text-align: center; }
+.stat b { display: block; font-size: 1.7em; color: #fff; letter-spacing: .02em; }
+.stat span { color: var(--muted); font-size: .76em; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ——— продукты ——— */
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; padding: 26px; margin-bottom: 30px; }
+.feature.reverse .feature-media { order: 2; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+    font-size: .72em;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+.chip.hot { border-color: rgba(52, 211, 153, .5); color: var(--green); background: rgba(52, 211, 153, .08); }
+.chip.dev { border-color: rgba(251, 191, 36, .5); color: var(--amber); background: rgba(251, 191, 36, .08); }
+.chip.oss { border-color: rgba(167, 139, 250, .5); color: var(--violet); background: rgba(167, 139, 250, .08); }
+h3 { font-size: 1.28em; letter-spacing: .03em; text-transform: uppercase; margin-bottom: 10px; }
+.feature p, .card p { color: var(--muted); font-size: .9em; }
+.feature ul { list-style: none; margin: 14px 0 0; }
+.feature li { color: var(--text); font-size: .88em; padding-left: 20px; position: relative; margin-bottom: 6px; }
+.feature li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); }
+.shot {
+    display: block;
+    border: 1px solid var(--line);
+    background: #05090f;
+    position: relative;
+    overflow: hidden;
+}
+.shot img { display: block; width: 100%; height: auto; transition: transform .5s ease, filter .4s; filter: saturate(.96); }
+.shot:hover img { transform: scale(1.03); filter: saturate(1.06); }
+.shot::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(34, 211, 238, .05), transparent 40%);
+    pointer-events: none;
+}
+.links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; font-size: .84em; }
+.links a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed rgba(34, 211, 238, .45); }
+.links a:hover { border-bottom-style: solid; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+.card { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.card .shot { margin-bottom: 4px; }
+.card .links { margin-top: auto; }
+
+/* ——— стек ——— */
+.arsenal { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
+.terminal { padding: 22px; font-size: .88em; }
+.terminal .line { color: var(--muted); }
+.terminal .line b { color: var(--text); font-weight: 400; }
+.terminal .prompt { color: var(--green); }
+.stack-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.stack-list span {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: .82em;
+    background: rgba(34, 211, 238, .05);
+}
+.directions { display: grid; gap: 12px; }
+.dir { padding: 16px 18px; }
+.dir b { display: block; color: #fff; font-size: .95em; letter-spacing: .04em; }
+.dir span { color: var(--muted); font-size: .84em; }
+
+/* ——— принципы ——— */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.principle { padding: 22px; }
+.principle b { display: block; color: #fff; margin-bottom: 8px; letter-spacing: .04em; }
+.principle span { color: var(--muted); font-size: .86em; }
+
+/* ——— контакты ——— */
+.contact { text-align: center; padding: 40px 26px; }
+.contact h2 { margin-bottom: 12px; }
+.contact p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; font-size: .92em; }
+.contact .cta { justify-content: center; }
+
+footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .8em;
+    padding: 26px 22px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+footer a { color: var(--cyan); text-decoration: none; }
+
+/* ——— появление при прокрутке ——— */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+    .feature, .arsenal { grid-template-columns: 1fr; }
+    .feature.reverse .feature-media { order: 0; }
+    nav { display: none; }
+    section { padding: 60px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
+
+<header>
+    <div class="bar">
+        <a class="brand" href="#top">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 9h9l-7 6 3 10-8-6-8 6 3-10-7-6h9z" fill="#22d3ee"/></svg>
+            AETHER<span>//</span>STUDIO
+        </a>
+        <nav>
+            <a href="#products">Продукты</a>
+            <a href="#arsenal">Арсенал</a>
+            <a href="#principles">Принципы</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <div class="status"><span class="dot"></span> ONLINE · 5 ПРОДУКТОВ</div>
+    </div>
+</header>
+
+<main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="tag">// independent studio · est. 2026</div>
+        <h1><span class="glitch" data-text="AETHER STUDIO">AETHER STUDIO</span></h1>
+        <div class="typed" id="typed"></div>
+        <p class="lead">
+            Мы делаем локальные продукты: учёт для малого бизнеса, настольного ИИ-ассистента,
+            сканер сети, браузер без следов и игры. Каждый выпуск — с автотестами и CI,
+            данные пользователя остаются у пользователя.
+        </p>
+        <div class="cta">
+            <a class="btn" href="https://github.com/aether-st/ASB/releases/latest">Скачать ASB</a>
+            <a class="btn alt" href="https://t.me/Ish1ra">Связаться в Telegram</a>
+        </div>
+        <div class="stats">
+            <div class="stat panel"><b>5</b><span>продуктов</span></div>
+            <div class="stat panel"><b>200+</b><span>автотестов</span></div>
+            <div class="stat panel"><b>3</b><span>платформы</span></div>
+            <div class="stat panel"><b>0</b><span>облачных зависимостей</span></div>
+        </div>
+    </section>
+
+    <!-- ПРОДУКТЫ -->
+    <section id="products">
+        <div class="sec-head">
+            <span class="sec-num">[01]</span>
+            <h2>Продукты</h2>
+            <p>Коммерческий софт, опенсорс и игры — всё вышло из одной мастерской.</p>
+        </div>
+
+        <article class="feature panel reveal">
+            <div class="feature-media">
+                <a class="shot" href="https://github.com/aether-st/ASB" target="_blank" rel="noopener">
+                    <img src="assets/asb-hero.png" alt="ASB — учёт для малого бизнеса" loading="lazy">
+                </a>
+            </div>
+            <div>
+                <div class="chips"><span class="chip hot">коммерческий</span><span class="chip">Windows · macOS · Linux</span></div>
+                <h3>ASB — учёт для малого бизнеса</h3>
+                <p>Локальная альтернатива 1С для кофеен, магазинов и самозанятых. Работает без интернета: данные остаются на компьютере клиента.</p>
+                <ul>
+                    <li>Продажи в один клик: сканер штрихкода, плитки товаров, корзина</li>
+                    <li>Склад, закупочные цены, автоматическое списание остатков</li>
+                    <li>Касса, расчётный счёт, терминал и проводки по каждому заказу</li>
+                    <li>Фискальные чеки в ОФД: АТОЛ Онлайн и ЮKassa</li>
+                    <li>Жёсткие роли и неизменяемый журнал регистрации</li>
+                    <li>SQLite WAL, ежедневные бэкапы, проверка целостности при старте</li>
+                </ul>
+                <div class="links">
+                    <a href="https://github.com/aether-st/ASB/releases/latest">Скачать сборку</a>
+                    <a href="https://github.com/aether-st/ASB">Репозиторий</a>
+                </div>
+            </div>
+        </article>
+
+        <div class="grid">
+            <article class="card panel reveal">
+                <div class="chips"><span class="chip oss">open source · MIT</span></div>
+                <a class="shot" href="https://github.com/aether-st/Fitz-1.1.5.0" target="_blank" rel="noopener">
+                    <img src="assets/fitz-settings.png" alt="Fitz — настройки: персонаж, голос, модель" loading="lazy">
+                </a>
+                <h3>Fitz — ассистент на рабочем столе</h3>
+                <p>Не чат во вкладке браузера: персонаж с Live2D-анимацией, который слышит своё имя, отвечает голосом, помнит разговоры, видит экран и умеет играть автопилотом.</p>
+                <div class="links">
+                    <a href="https://github.com/aether-st/Fitz-1.1.5.0/releases/latest">Скачать</a>
+                    <a href="https://github.com/aether-st/Fitz-1.1.5.0">Репозиторий</a>
+                </div>
+            </article>
+
+            <article class="card panel reveal">
+                <div class="chips"><span class="chip oss">open source · MIT</span><span class="chip dev">бета</span></div>
+                <a class="shot" href="https://github.com/aether-st/aether-sentinel-web" target="_blank" rel="noopener">
+                    <img src="assets/sentinel-dashboard.png" alt="Aether Sentinel Web — устройства и уязвимости сети" loading="lazy">
+                </a>
+                <h3>Aether Sentinel Web</h3>
+                <p>Показывает, что происходит в вашей сети: устройства, открытые порты, известные уязвимости, история сканов и уведомления в Telegram.</p>
+                <div class="links">
+                    <a href="https://github.com/aether-st/aether-sentinel-web">Репозиторий</a>
+                </div>
+            </article>
+
+            <article class="card panel reveal">
+                <div class="chips"><span class="chip dev">в разработке</span></div>
+                <h3>Ghost Browser</h3>
+                <p>Браузер, в котором вас почти не видно: трафик через Tor, а история, кэш и куки уничтожаются автоматически. Закрыто около 90 % типовых способов отслеживания — остальное зависит от того, входите ли вы в аккаунты.</p>
+                <div class="links"><span style="color:var(--muted);font-size:.95em">репозиторий откроем к релизу</span></div>
+            </article>
+
+            <article class="card panel reveal">
+                <div class="chips"><span class="chip hot">релиз</span><span class="chip">Godot 4</span></div>
+                <a class="shot" href="https://ishiraa.itch.io/purgatory" target="_blank" rel="noopener">
+                    <img src="assets/purgatory.jpg" alt="PURGATORY — pixel-art рогалик" loading="lazy">
+                </a>
+                <h3>PURGATORY — рогалик</h3>
+                <p>Мрачный pixel-art рогалик в духе Dark Souls и Brotato: рыцарь в Чистилище, безжалостные противники и смерть как часть прогресса.</p>
+                <div class="links">
+                    <a href="https://ishiraa.itch.io/purgatory">Играть на itch.io</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- АРСЕНАЛ -->
+    <section id="arsenal">
+        <div class="sec-head">
+            <span class="sec-num">[02]</span>
+            <h2>Арсенал</h2>
+            <p>Чем собраны продукты и как они проверяются перед выпуском.</p>
+        </div>
+        <div class="arsenal">
+            <div class="terminal panel reveal">
+                <div class="line"><span class="prompt">aether@studio</span>:~$ <b>cat stack.txt</b></div>
+                <div class="line">python 3.12 · flask · fastapi · sqlalchemy · pyqt6 · pyside6</div>
+                <div class="line">sqlite (wal) · postgres-ready · redis-free by design</div>
+                <div class="line">godot 4 · gdscript · pixel art · live2d</div>
+                <div class="line">linux · windows · macos · pyinstaller</div>
+                <div class="line"><span class="prompt">aether@studio</span>:~$ <b>cat checks.txt</b></div>
+                <div class="line">pytest · ruff · bandit · semgrep · pip-audit · fuzzing · dast</div>
+                <div class="line">github actions: python 3.10 / 3.12 · зелёные галочки на каждый коммит</div>
+                <div class="line"><span class="prompt">aether@studio</span>:~$ <b>./release.sh</b></div>
+                <div class="line" style="color:var(--green)">✔ cборка в один файл · 39,5 МБ · релиз опубликован</div>
+                <div class="stack-list">
+                    <span>Python</span><span>Flask</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQLite WAL</span>
+                    <span>PyQt6</span><span>PySide6</span><span>Godot 4</span><span>GitHub Actions</span><span>PyInstaller</span>
+                    <span>Ed25519</span><span>АТОЛ Онлайн</span><span>ЮKassa</span><span>Tor</span>
+                </div>
+            </div>
+            <div class="directions">
+                <div class="dir panel reveal"><b>💼 Бизнес-софт</b><span>Учёт, касса, склад, отчётность, фискализация и банковские интеграции</span></div>
+                <div class="dir panel reveal"><b>🔐 Приватность и безопасность</b><span>Анонимность в сети, аудит, поиск уязвимостей, мониторинг</span></div>
+                <div class="dir panel reveal"><b>🤖 Искусственный интеллект</b><span>ИИ-агенты, интеграция LLM, автоматизация рутины</span></div>
+                <div class="dir panel reveal"><b>⚔️ GameDev</b><span>Игры на Godot, геймдизайн, левел-дизайн</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРИНЦИПЫ -->
+    <section id="principles">
+        <div class="sec-head">
+            <span class="sec-num">[03]</span>
+            <h2>Принципы</h2>
+        </div>
+        <div class="principles">
+            <div class="principle panel reveal"><b>Данные у пользователя</b><span>Продукты работают локально. Никакой обязательной облачной синхронизации и подписок.</span></div>
+            <div class="principle panel reveal"><b>Честный README</b><span>Пишем, что проверено, а что нет. Учебные проекты помечаем как учебные и не выдаём за продукты.</span></div>
+            <div class="principle panel reveal"><b>Тесты и CI, а не обещания</b><span>Каждый выпуск проходит автотесты, линтер, статический анализ и проверку зависимостей.</span></div>
+            <div class="principle panel reveal"><b>Секреты — только в .env</b><span>Ключи и токены не попадают в репозитории. Лицензии проверяются офлайн, подписью Ed25519.</span></div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact">
+        <div class="contact panel reveal">
+            <div class="sec-num">[04] // contact</div>
+            <h2>Связаться со студией</h2>
+            <p>Покупка ASB, поддержка, сотрудничество или вопрос по любому проекту — пишите в Telegram, отвечаем быстрее всего.</p>
+            <div class="cta">
+                <a class="btn" href="https://t.me/Ish1ra">Telegram @Ish1ra</a>
+                <a class="btn alt" href="mailto:simayory74@gmail.com">simayory74@gmail.com</a>
+                <a class="btn alt" href="https://github.com/aether-st">GitHub</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Aether Studio · сделано Ishira · <a href="https://github.com/sima-lang">sima-lang</a> ·
+    <a href="https://sima-lang.github.io">портфолио основателя</a>
+</footer>
+
+<script>
+document.documentElement.classList.remove('no-js');
+document.documentElement.classList.add('js');
+
+/* печатающаяся строка в hero */
+(function typeLine() {
+    const target = document.getElementById('typed');
+    if (!target) return;
+    const lines = [
+        '> локальный софт для бизнеса, приватности и игр',
+        '> без облака. без подписок. с тестами и CI.',
+        '> 5 продуктов · 200+ автотестов · 0 внешних CDN'
+    ];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        target.textContent = lines[0];
+        return;
+    }
+    let line = 0, char = 0, deleting = false;
+    function tick() {
+        const text = lines[line];
+        target.textContent = text.slice(0, char);
+        if (!deleting && char < text.length) { char++; setTimeout(tick, 28); return; }
+        if (!deleting) { deleting = true; setTimeout(tick, 2200); return; }
+        if (char > 0) { char--; setTimeout(tick, 12); return; }
+        deleting = false; line = (line + 1) % lines.length; setTimeout(tick, 220);
+    }
+    tick();
+})();
+
+/* появление блоков при прокрутке (с гарантией, что ничего не остаётся невидимым) */
+(function reveal() {
+    const items = Array.from(document.querySelectorAll('.reveal'));
+    const show = (el) => el.classList.add('in');
+    /* всё, что уже выше нижней границы экрана, показываем сразу: иначе при переходе
+       по якорю блоки между началом страницы и целью остались бы прозрачными */
+    const markVisible = () => items.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.94) show(el);
+    });
+
+    if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) { show(entry.target); observer.unobserve(entry.target); }
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    items.forEach((el) => observer.observe(el));
+
+    markVisible();
+    setTimeout(markVisible, 300);
+    window.addEventListener('load', markVisible);
+    window.addEventListener('hashchange', () => setTimeout(markVisible, 80));
+    window.addEventListener('resize', markVisible);
+})();
+</script>
+</body>
+</html>
