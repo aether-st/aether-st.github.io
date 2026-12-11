@@ -8,9 +8,13 @@
 <meta name="theme-color" content="#04060b">
 <meta property="og:title" content="AETHER STUDIO">
 <meta property="og:description" content="Продукты для бизнеса, приватности и игр. Локально, с тестами и CI.">
-<meta property="og:image" content="assets/asb-hero.png">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 9h9l-7 6 3 10-8-6-8 6 3-10-7-6h9z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 :root {
     --bg: #04060b;
@@ -98,7 +102,7 @@ header {
     text-decoration: none;
     white-space: nowrap;
 }
-.brand svg { width: 26px; height: 26px; flex: none; filter: drop-shadow(0 0 6px rgba(34, 211, 238, .8)); }
+.brand-mark { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 0 8px rgba(34, 211, 238, .55)); }
 .brand span { color: var(--cyan); }
 nav { display: flex; gap: 4px; margin-left: auto; }
 nav a {
@@ -303,6 +307,12 @@ h3 { font-size: 1.28em; letter-spacing: .03em; text-transform: uppercase; margin
 .dir b { display: block; color: #fff; font-size: .95em; letter-spacing: .04em; }
 .dir span { color: var(--muted); font-size: .84em; }
 
+/* ——— о студии ——— */
+.studio { display: grid; grid-template-columns: .85fr 1.15fr; gap: 26px; align-items: center; }
+.studio-text p { color: var(--muted); margin-bottom: 12px; font-size: .92em; }
+.studio-text b { color: var(--text); }
+@media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }
+
 /* ——— принципы ——— */
 .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .principle { padding: 22px; }
@@ -351,12 +361,13 @@ footer a { color: var(--cyan); text-decoration: none; }
 <header>
     <div class="bar">
         <a class="brand" href="#top">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3 9h9l-7 6 3 10-8-6-8 6 3-10-7-6h9z" fill="#22d3ee"/></svg>
+            <img class="brand-mark" src="assets/logo-mark.png" alt="" width="30" height="30">
             AETHER<span>//</span>STUDIO
         </a>
         <nav>
             <a href="#products">Продукты</a>
             <a href="#arsenal">Арсенал</a>
+            <a href="#studio">Студия</a>
             <a href="#principles">Принципы</a>
             <a href="#contact">Контакты</a>
         </nav>
@@ -455,14 +466,16 @@ footer a { color: var(--cyan); text-decoration: none; }
             </article>
 
             <article class="card panel reveal">
-                <div class="chips"><span class="chip hot">релиз</span><span class="chip">Godot 4</span></div>
+                <div class="chips"><span class="chip dev">в разработке</span><span class="chip">Godot 4</span></div>
                 <a class="shot" href="https://ishiraa.itch.io/purgatory" target="_blank" rel="noopener">
                     <img src="assets/purgatory.jpg" alt="PURGATORY — pixel-art рогалик" loading="lazy">
                 </a>
                 <h3>PURGATORY — рогалик</h3>
-                <p>Мрачный pixel-art рогалик в духе Dark Souls и Brotato: рыцарь в Чистилище, безжалостные противники и смерть как часть прогресса.</p>
+                <p>Мрачный pixel-art рогалик в духе Dark Souls и Brotato: рыцарь в Чистилище,
+                безжалостные противники и смерть как часть прогресса. Игра ещё в разработке —
+                на itch.io лежит ранняя играбельная сборка, которую мы продолжаем развивать.</p>
                 <div class="links">
-                    <a href="https://ishiraa.itch.io/purgatory">Играть на itch.io</a>
+                    <a href="https://ishiraa.itch.io/purgatory">Попробовать раннюю сборку</a>
                 </div>
             </article>
         </div>
@@ -502,10 +515,37 @@ footer a { color: var(--cyan); text-decoration: none; }
         </div>
     </section>
 
+<!-- О СТУДИИ -->
+    <section id="studio">
+        <div class="sec-head">
+            <span class="sec-num">[03]</span>
+            <h2>О студии</h2>
+        </div>
+        <div class="studio">
+            <a class="shot reveal" href="https://github.com/aether-st" target="_blank" rel="noopener">
+                <img src="assets/logo-art.jpg" alt="Знак Aether Studio — Стигмата" loading="lazy">
+            </a>
+            <div class="studio-text reveal">
+                <p><b>Aether Studio</b> — независимая инди-студия, основана в 2026 году. Мы делаем
+                локальные продукты: учёт для малого бизнеса, настольного ИИ-ассистента, сканер сети,
+                браузер без следов и игры.</p>
+                <p>Наш символ — <b>Стигмата</b>: метка на каждом проекте, знак того, что за строчками
+                стоит инженерная мысль, а не набор символов.</p>
+                <p>Нас мало, и мы используем ИИ как ускоритель: он берёт на себя рутину, а архитектура
+                и ответственность остаются за инженером. Поэтому у каждого выпуска есть тесты,
+                сборка и CI — обещания проверяемы.</p>
+                <div class="links">
+                    <a href="https://github.com/aether-st">Организация на GitHub</a>
+                    <a href="https://github.com/aether-st/.github">Витрина студии</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ПРИНЦИПЫ -->
     <section id="principles">
         <div class="sec-head">
-            <span class="sec-num">[03]</span>
+            <span class="sec-num">[04]</span>
             <h2>Принципы</h2>
         </div>
         <div class="principles">
@@ -519,7 +559,7 @@ footer a { color: var(--cyan); text-decoration: none; }
     <!-- КОНТАКТЫ -->
     <section id="contact">
         <div class="contact panel reveal">
-            <div class="sec-num">[04] // contact</div>
+            <div class="sec-num">[05] // contact</div>
             <h2>Связаться со студией</h2>
             <p>Покупка ASB, поддержка, сотрудничество или вопрос по любому проекту — пишите в Telegram, отвечаем быстрее всего.</p>
             <div class="cta">
@@ -532,7 +572,7 @@ footer a { color: var(--cyan); text-decoration: none; }
 </main>
 
 <footer>
-    © 2026 Aether Studio · сделано Ishira · <a href="https://github.com/sima-lang">sima-lang</a> ·
+    <img src="assets/logo-mark.png" alt="" width="18" height="18" style="vertical-align:-4px;opacity:.85"> © 2026 Aether Studio · сделано Ishira · <a href="https://github.com/sima-lang">sima-lang</a> ·
     <a href="https://sima-lang.github.io">портфолио основателя</a>
 </footer>
 
