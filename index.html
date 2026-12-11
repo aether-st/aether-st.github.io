@@ -384,16 +384,16 @@ footer a { color: var(--cyan); text-decoration: none; }
         <div class="typed" id="typed"></div>
         <p class="lead">
             Мы делаем локальные продукты: учёт для малого бизнеса, настольного ИИ-ассистента,
-            сканер сети, браузер без следов и игры. Каждый выпуск — с автотестами и CI,
-            данные пользователя остаются у пользователя.
+            сканер сети, расширение для чтения GitHub по-русски, браузер без следов и игры.
+            Каждый выпуск — с автотестами и CI, данные пользователя остаются у пользователя.
         </p>
         <div class="cta">
             <a class="btn" href="https://github.com/aether-st/ASB/releases/latest">Скачать ASB</a>
             <a class="btn alt" href="https://t.me/Ish1ra">Связаться в Telegram</a>
         </div>
         <div class="stats">
-            <div class="stat panel"><b>5</b><span>продуктов</span></div>
-            <div class="stat panel"><b>200+</b><span>автотестов</span></div>
+            <div class="stat panel"><b>6</b><span>продуктов</span></div>
+            <div class="stat panel"><b>300+</b><span>автотестов</span></div>
             <div class="stat panel"><b>3</b><span>платформы</span></div>
             <div class="stat panel"><b>0</b><span>облачных зависимостей</span></div>
         </div>
@@ -459,6 +459,22 @@ footer a { color: var(--cyan); text-decoration: none; }
             </article>
 
             <article class="card panel reveal">
+                <div class="chips"><span class="chip oss">open source · MIT</span><span class="chip">Firefox · Chrome</span></div>
+                <a class="shot" href="https://github.com/aether-st/github-ru-translator" target="_blank" rel="noopener">
+                    <img src="assets/ru-translator.png" alt="GitHub RU Translator — README на русском прямо на странице" loading="lazy">
+                </a>
+                <h3>GitHub RU Translator</h3>
+                <p>Читайте GitHub по-русски: расширение переводит README, issue, pull request'ы
+                и комментарии прямо на странице. Считает встроенный словарь на 782 слова —
+                без сети, моделей и отправки данных наружу, поэтому одинаково работает
+                в Firefox и Chrome. Оригинал и перевод переключаются одним кликом.</p>
+                <div class="links">
+                    <a href="https://github.com/aether-st/github-ru-translator/releases/latest">Скачать сборку</a>
+                    <a href="https://github.com/aether-st/github-ru-translator">Репозиторий</a>
+                </div>
+            </article>
+
+            <article class="card panel reveal">
                 <div class="chips"><span class="chip dev">в разработке</span></div>
                 <h3>Ghost Browser</h3>
                 <p>Браузер, в котором вас почти не видно: трафик через Tor, а история, кэш и куки уничтожаются автоматически. Закрыто около 90 % типовых способов отслеживания — остальное зависит от того, входите ли вы в аккаунты.</p>
@@ -504,6 +520,7 @@ footer a { color: var(--cyan); text-decoration: none; }
                     <span>Python</span><span>Flask</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQLite WAL</span>
                     <span>PyQt6</span><span>PySide6</span><span>Godot 4</span><span>GitHub Actions</span><span>PyInstaller</span>
                     <span>Ed25519</span><span>АТОЛ Онлайн</span><span>ЮKassa</span><span>Tor</span>
+                    <span>JavaScript</span><span>Manifest V3</span>
                 </div>
             </div>
             <div class="directions">
@@ -511,6 +528,7 @@ footer a { color: var(--cyan); text-decoration: none; }
                 <div class="dir panel reveal"><b>🔐 Приватность и безопасность</b><span>Анонимность в сети, аудит, поиск уязвимостей, мониторинг</span></div>
                 <div class="dir panel reveal"><b>🤖 Искусственный интеллект</b><span>ИИ-агенты, интеграция LLM, автоматизация рутины</span></div>
                 <div class="dir panel reveal"><b>⚔️ GameDev</b><span>Игры на Godot, геймдизайн, левел-дизайн</span></div>
+                <div class="dir panel reveal"><b>🛠 Инструменты</b><span>Расширения для браузера и утилиты, которые убирают рутину</span></div>
             </div>
         </div>
     </section>
@@ -587,7 +605,7 @@ document.documentElement.classList.add('js');
     const lines = [
         '> локальный софт для бизнеса, приватности и игр',
         '> без облака. без подписок. с тестами и CI.',
-        '> 5 продуктов · 200+ автотестов · 0 внешних CDN'
+        '> 6 продуктов · 300+ автотестов · 0 внешних CDN'
     ];
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         target.textContent = lines[0];

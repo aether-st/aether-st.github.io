@@ -27,7 +27,7 @@ python3 -m http.server 8000
 | Блок | Содержимое |
 |---|---|
 | Hero | название студии, печатающаяся строка, кнопки «Скачать ASB» и Telegram |
-| Продукты | ASB (коммерческий), Fitz, Aether Sentinel Web, Ghost Browser, PURGATORY |
+| Продукты | ASB (коммерческий), Fitz, Aether Sentinel Web, GitHub RU Translator, Ghost Browser, PURGATORY |
 | Арсенал | стек и проверки, таблица направлений студии |
 | Принципы | локальность, честные README, тесты и CI, секреты только в `.env` |
 | Контакты | Telegram, почта, GitHub |
