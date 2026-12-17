@@ -1,7 +1,10 @@
-# aether-st.github.io — сайт студии
+# aetherst.ru — сайт студии
+
+Репозиторий `aether-st.github.io` (GitHub Pages) обслуживает домен **aetherst.ru**:
+DNS на Cloudflare, A-записи ведут на адреса GitHub Pages, `CNAME` в корне задаёт домен.
 
 Многостраничный сайт Aether Studio: продукты, услуги и цены, о студии, вопросы, контакты.
-Живой адрес: **https://aether-st.github.io**
+Живой адрес: **https://aetherst.ru** (домен на Cloudflare, хостинг — GitHub Pages)
 
 Собирается **Jekyll на GitHub Pages** — бесплатно, без сборки на своей машине:
 GitHub пересобирает сайт при каждом коммите в `main`.
