@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aether-st.github.io/sitemap.xml
+Sitemap: https://aetherst.ru/sitemap.xml
