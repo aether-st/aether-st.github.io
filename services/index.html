@@ -1,0 +1,115 @@
+---
+layout: default
+title: Услуги и цены
+description: >-
+  Внедрение учёта ASB, настройка кассы и чеков в ОФД, доработка отчётов, поддержка
+  и бесплатная консультация. Цены и условия работы студии.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Услуги и цены</p>
+    <h1>Сколько это стоит</h1>
+    <p class="lead">Цены фиксированные: мы называем стоимость до начала работы и не добавляем
+      доплат по ходу. Перед оплатой показываем программу на демо-данных, а консультация —
+      бесплатная.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Работы</h2>
+      <p>Считаем задачу по объёму: маленькая настройка — по нижней границе вилки,
+        перенос данных из 1С с обучением персонала — по верхней.</p>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr><th>Услуга</th><th>Что входит</th><th>Цена</th></tr>
+      </thead>
+      <tbody>
+        {% for service in site.data.services.work %}
+        <tr>
+          <td>{{ service.title }}{% if service.subtitle %}<small>{{ service.subtitle }}</small>{% endif %}</td>
+          <td>{{ service.includes }}{% if service.note %}<small>{{ service.note }}</small>{% endif %}</td>
+          <td>{{ service.price }}{% if service.price_note %}<small>{{ service.price_note }}</small>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="services">
+      <div>
+        <div class="sec-head">
+          <h2>Лицензия ASB</h2>
+          <p>Оплата проходит в самой программе, ключ привязывается к коду вашего компьютера
+            и работает офлайн. Тарифы в программе и на сайте одинаковые.</p>
+        </div>
+        <table class="price-table">
+          <tbody>
+            {% for tariff in site.data.services.tariffs %}
+            <tr>
+              <td>{{ tariff.period }}</td>
+              <td>{{ tariff.price }}{% if tariff.note %}<small>{{ tariff.note }}</small>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <aside class="card">
+        <h3>Что входит и чего нет</h3>
+        <ul class="checks">
+          <li><span><b>Входит:</b> сама программа, обновления, консультации в Telegram,
+            помощь с настройкой и проверка бэкапов на время лицензии.</span></li>
+          <li><span><b>Входит:</b> демонстрация до оплаты и перенос товаров при внедрении
+            (по услуге «Внедрение»).</span></li>
+          <li><span><b>Не входит:</b> бухгалтерская отчётность, маркировка, ЕГАИС, алкоголь
+            и табак — для этого нужны другие системы.</span></li>
+          <li><span><b>Не входит:</b> физический фискальный регистратор с драйвером на компьютере:
+            это отдельная интеграция под конкретную модель, используйте облачную кассу.</span></li>
+        </ul>
+        <div class="links"><a href="{{ '/faq/' | relative_url }}">Частые вопросы</a></div>
+      </aside>
+    </div>
+
+    <p class="note">
+      Перед покупкой показываем программу на демо-данных: вы видите интерфейс, склад, кассу
+      и чек в ОФД, не платя ничего. В самой программе есть пробный период, а первым десяти
+      клиентам мы делаем <b>внедрение за половину цены</b> — в обмен на отзыв и разрешение
+      ссылаться на ваш случай.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Как мы работаем</h2>
+      <p>Порядок одинаковый и для одной кофейни, и для сети магазинов.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <b>Вы пишете в Telegram</b>
+        <span>Описываете, как считаете товар и деньги сейчас. Отвечаем в тот же день и честно
+          говорим, подходит ли ASB под ваш случай.</span>
+      </div>
+      <div class="step reveal">
+        <b>Показываем на демо-данных</b>
+        <span>20–30 минут по видео или при встрече: продажа со сканером, склад, касса, чек в ОФД,
+          отчёт за день. Платить ещё не нужно.</span>
+      </div>
+      <div class="step reveal">
+        <b>Ставим и переносим данные</b>
+        <span>Устанавливаем программу, переносим товары из Excel или 1С, подключаем кассу,
+          обучаем продавца за 30 минут.</span>
+      </div>
+      <div class="step reveal">
+        <b>Остаёмся на связи</b>
+        <span>Обновления и консультации входят в лицензию. Отвечает тот, кто программу написал.</span>
+      </div>
+    </div>
+  </div>
+</section>

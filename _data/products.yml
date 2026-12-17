@@ -1,0 +1,85 @@
+# Продукты студии. Разделы не смешиваются: коммерческое, открытый код, игры.
+- group: Коммерческий продукт
+  note: проприетарная лицензия
+  kind: commercial
+  items:
+    - short: ASB
+      name: ASB — учёт для малого бизнеса
+      url: /services/
+      repo: "https://github.com/aether-st/ASB"
+      release: "https://github.com/aether-st/ASB/releases/latest"
+      image: /assets/asb-hero.webp
+      image_fallback: /assets/asb-hero.png
+      alt: "ASB — экран «Сегодня»: выручка, прибыль и остатки"
+      status: продаётся
+      platforms: Windows · Linux
+      summary: >-
+        Локальная замена 1С для кофеен, магазинов, салонов и самозанятых. Работает без интернета:
+        база, лицензия и бэкапы лежат на компьютере владельца.
+      features:
+        - Продажа в один клик: сканер штрихкода (в том числе камерой телефона), плитки товаров, корзина
+        - Склад и закупки: остатки, закупочные цены, автосписание при продаже
+        - Финансы: касса, расчётный счёт, терминал, проводки по каждому заказу, выгрузка бухгалтеру
+        - Фискальные чеки в ОФД: АТОЛ Онлайн и ЮKassa, очередь с повторами и номером ФПД
+        - Роли (продавец не видит деньги) и неизменяемый журнал регистрации
+        - Ежедневные бэкапы и проверка целостности базы при запуске
+
+- group: Открытый код
+  note: лицензия MIT · можно читать исходники, собирать и присылать правки
+  kind: open
+  items:
+    - short: Fitz
+      name: Fitz — ассистент на рабочем столе
+      repo: "https://github.com/aether-st/Fitz-1.1.5.0"
+      release: "https://github.com/aether-st/Fitz-1.1.5.0/releases/latest"
+      image: /assets/fitz-settings.webp
+      image_fallback: /assets/fitz-settings.png
+      alt: "Fitz — окно настроек: персонаж, голос, модель"
+      status: опенсорс · MIT
+      summary: >-
+        Не чат во вкладке браузера: персонаж с Live2D-анимацией, который отзывается на своё имя,
+        отвечает голосом, помнит разговоры, видит экран и управляет системой.
+    - short: Aether Sentinel
+      name: Aether Sentinel Web
+      repo: "https://github.com/aether-st/aether-sentinel-web"
+      image: /assets/sentinel-dashboard.webp
+      image_fallback: /assets/sentinel-dashboard.png
+      alt: Aether Sentinel Web — устройства и порты локальной сети
+      status: бета
+      summary: >-
+        Показывает, что происходит в вашей сети: устройства, открытые порты, известные уязвимости,
+        история сканов и уведомления в Telegram. Запускается локально — для своей сети.
+    - short: RU Translator
+      name: GitHub RU Translator
+      repo: "https://github.com/aether-st/github-ru-translator"
+      release: "https://github.com/aether-st/github-ru-translator/releases/latest"
+      image: /assets/ru-translator.webp
+      image_fallback: /assets/ru-translator.png
+      alt: GitHub RU Translator — README на русском прямо на странице
+      status: Firefox · Chrome
+      summary: >-
+        Читайте GitHub по-русски: расширение переводит README, issue, pull request'ы и комментарии
+        прямо на странице. Встроенный словарь — без сети, моделей и отправки текста наружу.
+    - short: Ghost Browser
+      name: Ghost Browser
+      repo: "https://github.com/aether-st/Ghost-Browser"
+      status: в разработке · MIT
+      summary: >-
+        Браузер, который ведёт трафик через Tor, блокирует выход в сеть без подтверждённого Tor
+        и стирает следы сессии. В проекте честно описаны ограничения: отпечаток браузера он
+        не скрывает и Tor Browser не заменяет.
+
+- group: Игры
+  note: отдельно от софта
+  kind: games
+  items:
+    - short: PURGATORY
+      name: PURGATORY — рогалик
+      url: "https://ishiraa.itch.io/purgatory"
+      image: /assets/purgatory.webp
+      image_fallback: /assets/purgatory.jpg
+      alt: PURGATORY — pixel-art рогалик
+      status: в разработке · Godot 4
+      summary: >-
+        Мрачный pixel-art рогалик в духе Dark Souls и Brotato: рыцарь в Чистилище, безжалостные
+        противники и смерть как часть прогресса. На itch.io лежит ранняя играбельная сборка.
