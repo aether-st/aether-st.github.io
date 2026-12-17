@@ -310,6 +310,13 @@ h3 { font-size: 1.12rem; }
 .feature p { color: var(--muted); }
 
 .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+.product-grid.two { grid-template-columns: repeat(2, 1fr); }
+
+/* Заголовки групп внутри раздела продуктов: коммерческий / открытый код / игры */
+.group-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 42px 0 18px; }
+.group-head h3 { margin: 0; font-size: 1.2rem; }
+.group-head span { font-family: var(--mono); font-size: .76rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); }
 .product { display: flex; flex-direction: column; }
 .product p { color: var(--muted); font-size: .95rem; margin: 10px 0 16px; }
 .product .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -457,7 +464,7 @@ code {
   .nav a { padding: 12px; }
   .site-header { position: sticky; }
   .bar { position: relative; }
-  .product-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .product-grid, .product-grid.two, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .price-table td:last-child { white-space: normal; }
   .contact-card { padding: 24px; }
 }
