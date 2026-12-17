@@ -38,6 +38,10 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  /* iOS не должен сам увеличивать текст и ломать вёрстку */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Фон: мягкое свечение сверху, без сканлайнов и шума */
@@ -419,7 +423,7 @@ code {
   .services, .feature, .studio { grid-template-columns: 1fr; }
   .product-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
-    .studio img { max-width: 420px; }
+    .studio img { width: 100%; max-width: 420px; }
 }
 
 @media (max-width: 720px) {
@@ -511,7 +515,7 @@ code {
 .footer-head {
   margin: 0 0 10px;
   font-family: var(--mono);
-  font-size: .72rem;
+  font-size: .79rem;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--text);
@@ -535,4 +539,88 @@ code {
 @media (max-width: 720px) {
   .value-strip, .steps-compact { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Мобильная адаптация (проверено замерами в headless-Chrome на 320–412px)
+   --------------------------------------------------------------------------
+   Что здесь и почему:
+   * таблицы цен на телефоне превращаются в карточки: три колонки на 360px
+     не влезали и растягивали страницу до 524px (горизонтальная прокрутка);
+   * картинка в «О студии» раньше задавала max-width: 420px и перебивала
+     ограничение по контейнеру — из-за неё страница расширялась до 442px;
+   * тап-зоны ссылок и вопросов доведены до 40–44px: на телефоне в 24px
+     попасть пальцем тяжело;
+   * мелкий текст поднят с 11,5px до 12,5px.
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  /* длинные адреса и почта не должны растягивать страницу */
+  a, code { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  .page-hero { padding: 52px 0 26px; }
+  .hero { padding: 56px 0 48px; }
+
+  /* Шаги — в одну колонку: две по 149px читались как каша */
+  .steps, .steps-compact { grid-template-columns: 1fr; }
+
+  /* Фото продукта показываем до описания: на телефоне так понятнее */
+  .feature picture { order: -1; }
+
+  /* --- Таблицы цен: строка становится карточкой --- */
+  .price-table, .price-table tbody, .price-table tr, .price-table td, .price-table th {
+    display: block;
+    width: 100%;
+  }
+  .price-table thead { display: none; }
+  .price-table tr {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .price-table td {
+    border: 0;
+    padding: 0 0 8px;
+    white-space: normal;
+  }
+  .price-table td:first-child { font-size: 1.04rem; padding-bottom: 6px; }
+  .price-table td:last-child { padding-bottom: 0; color: var(--accent); }
+  .price-table td small { margin-top: 2px; }
+
+  /* --- Тап-зоны --- */
+  .brand { padding: 8px 0; }
+  .links { gap: 6px 18px; }
+  .links a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-grid a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-head { font-size: .8rem; }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 2px 0;
+  }
+  .faq details { padding: 12px 16px; }
+  .checks li { gap: 10px; }
+  .note { padding: 14px; }
+  .contact-card { padding: 22px 18px; }
+  .card { padding: 20px 18px; }
+  .btn { padding: 13px 18px; }
+  .cta-row { gap: 10px; }
+  .cta-row .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 2rem; }
+  .value-strip li { padding: 14px; }
 }
