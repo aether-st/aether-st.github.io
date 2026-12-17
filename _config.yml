@@ -9,6 +9,10 @@ url: https://aether-st.github.io
 baseurl: ""
 lang: ru
 
+# Тема не нужна: свой layout и свой CSS. Без этой строки GitHub Pages
+# подкладывает тему по умолчанию и её файл попадает в сборку.
+theme: null
+
 # Служебные файлы не должны попадать на сайт
 exclude:
   - README.md
