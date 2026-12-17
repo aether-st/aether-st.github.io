@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">
+        <img src="{{ '/assets/logo-mark.webp' | relative_url }}" alt="" width="20" height="20">
+        Aether Studio
+      </p>
+      <p class="footer-note">{{ site.tagline }}. Студия основана в 2026 году.</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <p class="footer-head">Разделы</p>
+      {% for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <nav aria-label="Продукты">
+      <p class="footer-head">Продукты</p>
+      {% for group in site.data.products %}{% for item in group.items %}
+      {% if item.repo %}<a href="{{ item.repo }}">{{ item.short | default: item.name }}</a>{% endif %}
+      {% endfor %}{% endfor %}
+    </nav>
+    <div>
+      <p class="footer-head">Связаться</p>
+      <a href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>
+      <a href="mailto:{{ site.contacts.email }}">{{ site.contacts.email }}</a>
+      <a href="{{ site.contacts.github }}">GitHub студии</a>
+      <a href="{{ '/privacy/' | relative_url }}">Политика конфиденциальности</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Aether Studio</span>
+    <span>· основатель: <a href="{{ site.contacts.founder_github }}">sima-lang</a></span>
+    <span>· сделано без внешних CDN, шрифтов и трекеров</span>
+  </div>
+</footer>

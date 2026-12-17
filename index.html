@@ -1,492 +1,175 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aether Studio — локальный софт для малого бизнеса, приватности и игр</title>
-<meta name="description" content="Небольшая студия: локальный софт, который работает на компьютере клиента. ASB — учёт для малого бизнеса, Fitz — настольный ИИ-ассистент, сканер сети, браузер через Tor. Внедрение, настройка кассы и поддержка.">
-<meta name="theme-color" content="#06080f">
-<link rel="canonical" href="https://aether-st.github.io/">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Aether Studio">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://aether-st.github.io/">
-<meta property="og:title" content="Aether Studio — локальный софт для бизнеса, приватности и игр">
-<meta property="og:description" content="Учёт для малого бизнеса, настольный ИИ-ассистент, сканер сети, браузер через Tor. Данные остаются у клиента: без облака и обязательных подписок.">
-<meta property="og:image" content="https://aether-st.github.io/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Aether Studio",
-  "url": "https://aether-st.github.io/",
-  "logo": "https://aether-st.github.io/assets/logo-mark.png",
-  "description": "Независимая студия: локальный софт для малого бизнеса, приватности и игр.",
-  "foundingDate": "2026",
-  "sameAs": [
-    "https://github.com/aether-st",
-    "https://t.me/Ish1ra"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "email": "simayory74@gmail.com",
-    "url": "https://t.me/Ish1ra",
-    "availableLanguage": "ru"
-  },
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "ASB — учёт для малого бизнеса" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Внедрение и настройка учёта" } }
-  ]
-}
-</script>
-</head>
-<body>
-<a class="skip" href="#main">Перейти к содержимому</a>
-
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="#top">
-      <img src="assets/logo-mark.webp" alt="" width="28" height="28">
-      AETHER<span>//</span>STUDIO
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
-    <nav class="nav" id="nav" aria-label="Разделы сайта">
-      <a href="#services">Услуги</a>
-      <a href="#products">Продукты</a>
-      <a href="#process">Как работаем</a>
-      <a href="#trust">Почему мы</a>
-      <a href="#studio">Студия</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-    <a class="btn btn-primary header-cta" href="https://t.me/Ish1ra">Обсудить задачу</a>
-  </div>
-</header>
-
-<main id="main">
-  <span id="top"></span>
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Независимая студия · с 2026 года</p>
-      <h1>Локальный софт, который работает у клиента, а не в чужом облаке</h1>
-      <p class="lead">
-        Мы делаем программы для малого бизнеса и для приватности: учёт с кассой и чеками в ОФД,
-        настольный ИИ-ассистент, сканер сети, браузер через Tor. Данные остаются на компьютере
-        клиента, интернет не обязателен, а у каждого выпуска есть автотесты и CI.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#services">Что можно заказать</a>
-        <a class="btn btn-ghost" href="https://github.com/aether-st/ASB/releases/latest">Скачать ASB</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>6</b><span>продуктов в разработке и в продаже</span></div>
-        <div class="stat"><b>806</b><span>автотестов в проектах студии</span></div>
-        <div class="stat"><b>3</b><span>платформы: Windows, Linux, macOS</span></div>
-        <div class="stat"><b>0</b><span>обязательных облачных сервисов</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= УСЛУГИ ================= -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">01 — Услуги</p>
-        <h2>Что мы делаем для клиента</h2>
-        <p>Мы небольшие, поэтому работаем по-честному: фиксированная цена, срок и один ответственный
-          человек на связи. Начать можно с бесплатной консультации на 30 минут.</p>
-      </div>
-
-      <div class="services">
-        <div>
-          <table class="price-table">
-            <thead>
-              <tr><th>Услуга</th><th>Что входит</th><th>Цена</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Внедрение учёта<small>ASB</small></td>
-                <td>Установка на ваш компьютер, перенос товаров из Excel или 1С, обучение 30 минут
-                  <small>Данные остаются у вас, обучение персонала входит.</small></td>
-                <td>3 000 – 8 000 ₽<small>разово</small></td>
-              </tr>
-              <tr>
-                <td>Касса и чеки в ОФД</td>
-                <td>Подключение облачной кассы (АТОЛ Онлайн, ЮKassa), проверка связи, тестовый чек
-                  <small>Нужен только токен из личного кабинета провайдера.</small></td>
-                <td>2 000 – 5 000 ₽<small>разово</small></td>
-              </tr>
-              <tr>
-                <td>Доработка под процесс</td>
-                <td>Печатные формы, отчёты, выгрузки для бухгалтера, интеграции
-                  <small>Оцениваем по задаче, обычно 1–3 дня работы.</small></td>
-                <td>от 3 000 ₽<small>за задачу</small></td>
-              </tr>
-              <tr>
-                <td>Поддержка</td>
-                <td>Обновления, консультации, помощь в Telegram, проверка бэкапов
-                  <small>Входит в действующую лицензию. Отвечает тот, кто программу и написал.</small></td>
-                <td>включено<small>на время лицензии</small></td>
-              </tr>
-              <tr>
-                <td>Консультация</td>
-                <td>Разбор задачи: подходит ли ASB, что нужно докупить, как считать учёт</td>
-                <td>бесплатно<small>30 минут</small></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <aside class="card">
-          <h3>Лицензия ASB</h3>
-          <ul class="checks">
-            <li><span><b>1 месяц</b> — 499 ₽</span></li>
-            <li><span><b>3 месяца</b> — 1 299 ₽</span></li>
-            <li><span><b>6 месяцев</b> — 2 399 ₽</span></li>
-            <li><span><b>1 год</b> — 4 499 ₽ <small>выгоднее на 25 %</small></span></li>
-          </ul>
-          <p style="color:var(--muted);font-size:.94rem;margin:16px 0 0">
-            Оплата в программе, ключ выпускается по коду вашего компьютера. Лицензия не привязана
-            к облаку: работает офлайн. Перед оплатой — демонстрация и пробный период.
-            Для сравнения: «1С + внедрение» у интегратора обычно стоит 40 000–80 000 ₽.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://t.me/Ish1ra">Запросить демо</a>
-          </div>
-        </aside>
-      </div>
-
-      <p class="note">
-        Перед покупкой показываем программу на демо-данных: вы видите интерфейс, склад, кассу
-        и чек в ОФД, не платя ничего. В самой программе есть пробный период, а первым десяти
-        клиентам мы делаем <b>внедрение за половину цены</b> — в обмен на отзыв и разрешение
-        ссылаться на ваш случай.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= ПРОДУКТЫ ================= -->
-  <section id="products">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">02 — Продукты</p>
-        <h2>Что у нас уже готово</h2>
-        <p>Мы не смешиваем коммерческие продукты с открытым кодом: ниже три отдельных раздела.
-          Цифры проверяемые — тесты и релизы лежат в репозиториях.</p>
-      </div>
-
-      <div class="group-head">
-        <h3>Коммерческий продукт</h3>
-        <span>проприетарная лицензия</span>
-      </div>
-
-      <article class="feature reveal">
-        <div>
-          <div class="badges">
-            <span class="badge badge-hot">коммерческий</span>
-            <span class="badge">Windows · Linux</span>
-            <span class="badge">245 автотестов</span>
-            <span class="badge">v1.3.1</span>
-          </div>
-          <h3>ASB — учёт для малого бизнеса</h3>
-          <p>Локальная альтернатива 1С для кофеен, магазинов, салонов и самозанятых. Работает без
-            интернета: база, лицензия и бэкапы лежат на компьютере владельца.</p>
-          <ul>
-            <li>Продажа в один клик: сканер штрихкода (в том числе камерой телефона), плитки товаров, корзина</li>
-            <li>Склад и закупки: остатки, закупочные цены, автосписание при продаже</li>
-            <li>Финансы: касса, расчётный счёт, терминал, проводки по каждому заказу, выгрузка бухгалтеру</li>
-            <li>Фискальные чеки в ОФД: АТОЛ Онлайн и ЮKassa, очередь с повторными попытками и номером ФПД</li>
-            <li>Жёсткие роли (продавец не видит деньги) и неизменяемый журнал регистрации</li>
-            <li>SQLite в режиме WAL, ежедневные бэкапы, проверка целостности базы при старте</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/aether-st/ASB/releases/latest">Скачать сборку (Windows, Linux)</a>
-            <a href="https://github.com/aether-st/ASB">Репозиторий и документация</a>
-          </div>
-        </div>
-        <picture>
-          <source srcset="assets/asb-hero.webp" type="image/webp">
-          <img src="assets/asb-hero.png" alt="ASB — экран «Сегодня»: выручка, прибыль и остатки" width="1200" height="750" loading="lazy">
-        </picture>
-      </article>
-
-      <div class="group-head">
-        <h3>Открытый код</h3>
-        <span>лицензия MIT · можно читать, собирать и проверять</span>
-      </div>
-
-      <div class="product-grid two">
-        <article class="card product reveal">
-          <div class="badges"><span class="badge badge-oss">open source · MIT</span><span class="badge">219 тестов</span></div>
-          <picture>
-            <source srcset="assets/fitz-settings.webp" type="image/webp">
-            <img src="assets/fitz-settings.png" alt="Fitz — окно настроек: персонаж, голос, модель" loading="lazy">
-          </picture>
-          <h3>Fitz — ассистент на рабочем столе</h3>
-          <p>Не чат во вкладке браузера: персонаж с Live2D-анимацией, который отзывается на своё имя,
-            отвечает голосом, помнит разговоры, видит экран и управляет системой.</p>
-          <div class="links">
-            <a href="https://github.com/aether-st/Fitz-1.1.5.0/releases/latest">Скачать</a>
-            <a href="https://github.com/aether-st/Fitz-1.1.5.0">Репозиторий</a>
-          </div>
-        </article>
-
-        <article class="card product reveal">
-          <div class="badges"><span class="badge badge-oss">open source · MIT</span><span class="badge badge-dev">бета</span></div>
-          <picture>
-            <source srcset="assets/sentinel-dashboard.webp" type="image/webp">
-            <img src="assets/sentinel-dashboard.png" alt="Aether Sentinel Web — устройства и порты локальной сети" loading="lazy">
-          </picture>
-          <h3>Aether Sentinel Web</h3>
-          <p>Показывает, что происходит в вашей сети: устройства, открытые порты, известные уязвимости,
-            история сканов и уведомления в Telegram. Запускается локально и предназначен для своей сети.</p>
-          <div class="links">
-            <a href="https://github.com/aether-st/aether-sentinel-web">Репозиторий</a>
-          </div>
-        </article>
-
-        <article class="card product reveal">
-          <div class="badges"><span class="badge badge-oss">open source · MIT</span><span class="badge">Firefox · Chrome</span></div>
-          <picture>
-            <source srcset="assets/ru-translator.webp" type="image/webp">
-            <img src="assets/ru-translator.png" alt="GitHub RU Translator — README на русском прямо на странице" loading="lazy">
-          </picture>
-          <h3>GitHub RU Translator</h3>
-          <p>Читайте GitHub по-русски: расширение переводит README, issue, pull request'ы и комментарии
-            прямо на странице. Встроенный словарь на 1191 слово и 196 словосочетаний — без сети,
-            моделей и отправки текста наружу.</p>
-          <div class="links">
-            <a href="https://github.com/aether-st/github-ru-translator/releases/latest">Скачать сборку</a>
-            <a href="https://github.com/aether-st/github-ru-translator">Репозиторий</a>
-          </div>
-        </article>
-
-        <article class="card product reveal">
-          <div class="badges"><span class="badge badge-oss">open source · MIT</span><span class="badge badge-dev">в разработке</span><span class="badge">181 тест</span></div>
-          <h3>Ghost Browser</h3>
-          <p>Браузер, который ведёт трафик через Tor, блокирует выход в сеть без подтверждённого Tor
-            и стирает следы сессии. Честно про ограничения: он не скрывает отпечаток браузера
-            и не заменяет Tor Browser — это написано в документации проекта.</p>
-          <div class="links">
-            <a href="https://github.com/aether-st/Ghost-Browser">Репозиторий и ограничения</a>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="group-head">
-        <h3>Игры</h3>
-        <span>отдельно от софта</span>
-      </div>
-
-      <div class="product-grid two">
-        <article class="card product reveal">
-          <div class="badges"><span class="badge badge-dev">в разработке</span><span class="badge">Godot 4</span></div>
-          <picture>
-            <source srcset="assets/purgatory.webp" type="image/webp">
-            <img src="assets/purgatory.jpg" alt="PURGATORY — pixel-art рогалик" loading="lazy">
-          </picture>
-          <h3>PURGATORY — рогалик</h3>
-          <p>Мрачный pixel-art рогалик в духе Dark Souls и Brotato: рыцарь в Чистилище, безжалостные
-            противники и смерть как часть прогресса. На itch.io лежит ранняя играбельная сборка.</p>
-          <div class="links">
-            <a href="https://ishiraa.itch.io/purgatory">Попробовать сборку</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= КАК РАБОТАЕМ ================= -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">03 — Как мы работаем</p>
-        <h2>От сообщения до работающего учёта</h2>
-        <p>Без предоплаты за «консультации» и без переписки на месяц: сначала показываем, потом делаем.</p>
-      </div>
-
-      <div class="steps">
-        <div class="step reveal">
-          <b>Вы пишете в Telegram</b>
-          <span>Описываете, как считаете товар и деньги сейчас. Отвечаем в тот же день и честно
-            говорим, подходит ли ASB под ваш случай.</span>
-        </div>
-        <div class="step reveal">
-          <b>Показываем на демо-данных</b>
-          <span>20–30 минут по видео или при встрече: продажа со сканером, склад, касса, чек в ОФД,
-            отчёт за день. Вы задаёте вопросы, платить ещё не нужно.</span>
-        </div>
-        <div class="step reveal">
-          <b>Ставим и переносим данные</b>
-          <span>Устанавливаем программу на ваш компьютер, переносим товары из Excel или 1С,
-            подключаем кассу, обучаем продавца за 30 минут.</span>
-        </div>
-        <div class="step reveal">
-          <b>Остаёмся на связи</b>
-          <span>Обновления и консультации входят в первый год. Отвечает тот, кто программу написал,
-            а не служба поддержки по скриптам.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ПОЧЕМУ МЫ ================= -->
-  <section id="trust">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">04 — Почему нам можно верить</p>
-        <h2>Обещания, которые можно проверить</h2>
-        <p>Мы не просим верить на слово: каждый пункт ниже проверяется по ссылке за пару минут.</p>
-      </div>
-
-      <div class="grid-2">
-        <ul class="checks card">
-          <li><span><b>Тесты вместо обещаний.</b> В проектах студии 806 автотестов: права доступа,
-            продажи, склад, лицензирование, надёжность базы, XSS в шаблонах.</span></li>
-          <li><span><b>CI на каждый коммит.</b> Линтер, статический анализ безопасности (bandit),
-            аудит уязвимых зависимостей (pip-audit) и сборка под Windows и Linux.</span></li>
-          <li><span><b>Релизы с контрольными суммами.</b> Сборки собираются на чистых раннерах GitHub,
-            к каждому релизу приложен <code>SHA256SUMS.txt</code>.</span></li>
-          <li><span><b>Аудит своего кода.</b> Мы сами искали и закрывали уязвимости в ASB: подделку
-            сессии, эскалацию прав через регистрацию, обход лицензии — и закрепили каждую тестом.</span></li>
-        </ul>
-
-        <ul class="checks card">
-          <li><span><b>Данные клиента — у клиента.</b> Никакой обязательной синхронизации, телеметрии
-            и «облачных аккаунтов». Интернет нужен только для оплаты и получения лицензии.</span></li>
-          <li><span><b>Открытый код там, где это возможно.</b> Fitz, Sentinel, переводчик и Ghost Browser
-            — MIT: можно прочитать, собрать и проверить самому.</span></li>
-          <li><span><b>Честный README.</b> В каждом продукте есть раздел ограничений — что не
-            поддерживается и где решение не подойдёт.</span></li>
-          <li><span><b>Секреты не в репозитории.</b> Ключи и токены живут в <code>.env</code> с правами
-            600, лицензии проверяются офлайн подписью Ed25519.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= СТУДИЯ ================= -->
-  <section id="studio">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">05 — Студия</p>
-        <h2>Кто это делает</h2>
-      </div>
-
-      <div class="studio">
-        <picture class="reveal">
-          <source srcset="assets/logo-art.webp" type="image/webp">
-          <img src="assets/logo-art.png" alt="Знак Aether Studio — Стигмата" width="1000" height="1000" loading="lazy">
-        </picture>
-        <div class="reveal">
-          <p><b>Aether Studio</b> — независимая студия, основана в 2026 году. Мы делаем локальные
-            продукты: учёт для малого бизнеса, настольного ИИ-ассистента, сканер сети, браузер
-            без следов и игры.</p>
-          <p>Сейчас студия — это основатель и приглашённые разработчики. Все продукты на этом сайте
-            спроектированы и написаны основателем: от схемы базы данных до релизной сборки
-            и продаж. Мы не выдаём чужие проекты за свои и не называем команду там, где её пока нет.</p>
-          <p>Наш символ — <b>Стигмата</b>: метка на каждом проекте, знак того, что за строчками стоит
-            инженерная мысль, а не набор символов.</p>
-          <div class="links">
-            <a href="https://github.com/aether-st">Профиль студии на GitHub</a>
-            <a href="https://github.com/aether-st?tab=repositories">Все репозитории</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FAQ ================= -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">06 — Частые вопросы</p>
-        <h2>Что спрашивают до покупки</h2>
-      </div>
-
-      <div class="faq">
-        <details>
-          <summary>Мои данные уходят в облако?</summary>
-          <p>Нет. ASB работает на вашем компьютере: база, лицензия, бэкапы и логи лежат рядом
-            с программой. Интернет нужен только для оплаты и получения ключа, а чеки уходят
-            напрямую в кассу провайдера (АТОЛ Онлайн, ЮKassa), которому вы и так обязаны их отправлять.</p>
-        </details>
-        <details>
-          <summary>Программа работает на Windows?</summary>
-          <p>Да: в релизе лежит <code>ASB.exe</code> — запускается двойным щелчком, без установки
-            и без консольного окна. Для Linux есть отдельная сборка. macOS — запуск из исходников,
-            готовой сборки пока нет.</p>
-        </details>
-        <details>
-          <summary>А если у меня уже есть 1С?</summary>
-          <p>Тогда ASB не заменяет бухгалтерию, а закрывает оперативный учёт: продажи, склад, касса,
-            чеки. Часто его ставят рядом с 1С — данные можно выгружать в CSV/JSON для бухгалтера.
-            На бесплатной консультации скажем честно, есть ли смысл менять то, что у вас работает.</p>
-        </details>
-        <details>
-          <summary>Что входит в поддержку и что будет после окончания лицензии?</summary>
-          <p>Пока лицензия действует, обновления, консультации и помощь в Telegram входят в неё —
-            отдельно платить не нужно. Когда оплаченный период заканчивается, программа попросит
-            продлить лицензию; база, товары, продажи и бэкапы остаются на месте, ничего не пропадает.
-            Продление — по тем же тарифам, что в программе.</p>
-        </details>
-        <details>
-          <summary>Можно попробовать до покупки?</summary>
-          <p>Да. Есть пробный период, а перед ним мы показываем программу на демо-данных:
-            вы видите интерфейс, склад, кассу и чек в ОФД. Если на демо понятно, что решение
-            не подходит — так и скажем, это дешевле обоим.</p>
-        </details>
-        <details>
-          <summary>Вы делаете сайты и приложения на заказ?</summary>
-          <p>Берём задачи, близкие к нашему стеку: Python (Flask/FastAPI), автоматизация учёта
-            и отчётов, десктопные утилиты, расширения для браузера, интеграции с кассами,
-            банками и ОФД. Напишите задачу — ответим, реально ли это и сколько займёт.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= КОНТАКТЫ ================= -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-card reveal">
-        <p class="kicker">07 — Контакты</p>
-        <h2>Расскажите про свою задачу</h2>
-        <p>Покупка ASB, внедрение, доработка, поддержка или просто вопрос по продукту — быстрее
-          всего в Telegram. В сообщении лучше сразу написать: чем занимаетесь, сколько человек
-          работает с товаром и что уже используете для учёта.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://t.me/Ish1ra">Telegram @Ish1ra</a>
-          <a class="btn btn-ghost" href="mailto:simayory74@gmail.com">simayory74@gmail.com</a>
-          <a class="btn btn-ghost" href="https://github.com/aether-st">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
+---
+layout: default
+is_home: true
+permalink: /
+title: Aether Studio
+description: >-
+  Студия, которая делает программы для малого бизнеса: учёт, касса, чеки в ОФД.
+  Данные остаются на компьютере клиента, поддержку ведёт автор продукта.
+---
+<section class="hero">
   <div class="wrap">
-    <img src="assets/logo-mark.webp" alt="" width="18" height="18">
-    <span>© <span id="year">2026</span> Aether Studio</span>
-    <span>· основатель: <a href="https://github.com/sima-lang">sima-lang</a></span>
-    <span>· <a href="https://sima-lang.github.io">портфолио основателя</a></span>
-    <span>· сделано без внешних CDN и трекеров</span>
-  </div>
-</footer>
+    <p class="kicker">Студия локального ПО · с 2026 года</p>
+    <h1>Программы, которые работают у вас, а не в чужом облаке</h1>
+    <p class="lead">
+      Мы делаем софт для малого бизнеса и для приватности. Наш главный продукт — ASB:
+      учёт с кассой, складом и фискальными чеками, который работает без интернета.
+      Данные остаются на компьютере клиента, а поддержку ведёт тот, кто программу написал.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ '/services/' | relative_url }}">Что можно заказать</a>
+      <a class="btn btn-ghost" href="{{ '/products/' | relative_url }}">Посмотреть продукты</a>
+    </div>
 
-<script src="app.js" defer></script>
-</body>
-</html>
+    <ul class="value-strip">
+      <li><b>Данные остаются у вас</b><span>База, чеки и бэкапы — на вашем компьютере, а не на нашем сервере</span></li>
+      <li><b>Поддержка от автора</b><span>Отвечает тот, кто программу написал, а не служба по скриптам</span></li>
+      <li><b>Внедрение за вечер</b><span>Установка, перенос товаров и обучение продавца — в один заход</span></li>
+      <li><b>Работает без интернета</b><span>Связь нужна только для оплаты и получения ключа</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">01 — Чем занимаемся</p>
+      <h2>Три направления, одно правило</h2>
+      <p>Правило простое: продукт должен работать на компьютере клиента и не требовать
+        постоянного подключения к нашим серверам.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Бизнес-софт</h3>
+        <p>Учёт, касса, склад, закупки, выгрузки для бухгалтера и фискализация.
+          Это то, за чем к нам приходят чаще всего.</p>
+        <p class="muted-small">Заказывают: внедрение учёта, настройку кассы и ОФД, доработку отчётов.</p>
+        <div class="links"><a href="{{ '/services/' | relative_url }}">Услуги и цены</a></div>
+      </article>
+      <article class="card">
+        <h3>Приватность и инструменты</h3>
+        <p>Браузер, который ведёт трафик через Tor, и расширение, которое переводит GitHub,
+          не отправляя текст на чужие серверы.</p>
+        <p class="muted-small">Открытый код: можно прочитать, собрать и проверить самому.</p>
+        <div class="links"><a href="{{ '/products/' | relative_url }}">Открытые проекты</a></div>
+      </article>
+      <article class="card">
+        <h3>Игры</h3>
+        <p>Небольшая студия внутри студии: pixel-art рогалик на Godot. Отдельно от коммерческого
+          софта — чтобы не смешивать разные вещи.</p>
+        <p class="muted-small">Ранняя сборка уже доступна на itch.io.</p>
+        <div class="links"><a href="{{ '/products/' | relative_url }}">Про игру</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">02 — Главный продукт</p>
+      <h2>ASB — учёт для малого бизнеса</h2>
+      <p>Коммерческий продукт студии. Остальные наши проекты — открытый код и игры,
+        мы их не смешиваем.</p>
+    </div>
+{% for group in site.data.products %}{% if group.kind == 'commercial' %}{% for item in group.items %}
+    <article class="feature reveal">
+      <div>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.summary | strip_newlines }}</p>
+        <ul>
+          {% for line in item.features %}<li>{{ line }}</li>{% endfor %}
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
+          <a class="btn btn-ghost" href="{{ item.release }}">Скачать сборку</a>
+        </div>
+      </div>
+      <picture>
+        <source srcset="{{ item.image | relative_url }}" type="image/webp">
+        <img src="{{ item.image_fallback | relative_url }}" alt="{{ item.alt }}" loading="lazy">
+      </picture>
+    </article>
+{% endfor %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section id="services-short">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 — Услуги</p>
+      <h2>Что можно заказать уже сейчас</h2>
+      <p>Перед оплатой показываем программу на демо-данных и говорим, подходит ли она
+        под ваш случай. Консультация — бесплатно.</p>
+    </div>
+    <div class="grid-2">
+      <table class="price-table">
+        <tbody>
+          {% for service in site.data.services.work %}
+          <tr>
+            <td>{{ service.title }}{% if service.subtitle %}<small>{{ service.subtitle }}</small>{% endif %}</td>
+            <td>{{ service.price }}{% if service.price_note %}<small>{{ service.price_note }}</small>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Как проходит работа</h3>
+        <div class="steps steps-compact">
+          <div class="step"><b>Сообщение</b><span>Описываете, как считаете товар и деньги сейчас</span></div>
+          <div class="step"><b>Демонстрация</b><span>Показываем программу на демо-данных, 20–30 минут</span></div>
+          <div class="step"><b>Внедрение</b><span>Ставим, переносим товары, подключаем кассу, учим продавца</span></div>
+          <div class="step"><b>Поддержка</b><span>Остаёмся на связи: обновления и консультации в Telegram</span></div>
+        </div>
+        <div class="links"><a href="{{ '/services/' | relative_url }}">Все услуги и тарифы</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">04 — Почему мы</p>
+      <h2>Обещания, которые можно проверить</h2>
+    </div>
+    <div class="grid-2">
+      <ul class="checks card">
+        <li><span><b>Данные клиента — у клиента.</b> Никакой обязательной синхронизации, телеметрии
+          и «облачных аккаунтов».</span></li>
+        <li><span><b>Честные ограничения.</b> В каждом продукте есть раздел о том, что не работает
+          и кому решение не подойдёт.</span></li>
+        <li><span><b>Проверяемые релизы.</b> Сборки собираются автоматически и публикуются
+          с контрольными суммами — файл можно проверить.</span></li>
+        <li><span><b>Аудит своего кода.</b> Мы сами искали и закрывали уязвимости в ASB
+          и закрепляли каждую исправлением с проверкой.</span></li>
+      </ul>
+      <ul class="checks card">
+        <li><span><b>Открытый код там, где возможно.</b> Четыре проекта студии под MIT:
+          их можно прочитать, собрать и проверить.</span></li>
+        <li><span><b>Секреты не в репозитории.</b> Ключи и токены живут в защищённом файле
+          настроек, лицензии проверяются офлайн подписью.</span></li>
+        <li><span><b>Понятные цены.</b> Услуги — с вилками, лицензия — по тарифам, которые видно
+          в самой программе, без скрытых доплат.</span></li>
+        <li><span><b>Никаких трекеров.</b> На сайте нет аналитики, рекламных пикселей и внешних
+          шрифтов — только текст и картинки.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <p class="kicker">05 — Начать</p>
+      <h2>Расскажите про свою задачу</h2>
+      <p>Покупка, внедрение, доработка или просто вопрос — быстрее всего в Telegram.
+        В первом сообщении полезно написать: чем занимаетесь, сколько человек работает
+        с товаром и что уже используете для учёта.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>
+        <a class="btn btn-ghost" href="{{ '/contacts/' | relative_url }}">Все контакты</a>
+      </div>
+    </div>
+  </div>
+</section>

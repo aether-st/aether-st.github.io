@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/logo-mark.webp' | relative_url }}" alt="" width="28" height="28">
+      AETHER<span>//</span>STUDIO
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      {% for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn btn-primary header-cta" href="{{ site.contacts.telegram }}">Обсудить задачу</a>
+  </div>
+</header>

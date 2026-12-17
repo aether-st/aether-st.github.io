@@ -1,0 +1,31 @@
+# Сайт Aether Studio. Собирается бесплатно на GitHub Pages — Ruby и Jekyll
+# на машине не нужны: GitHub пересобирает сайт при каждом коммите в main.
+title: Aether Studio
+tagline: Локальный софт для малого бизнеса, приватности и игр
+description: >-
+  Студия, которая делает программы для малого бизнеса, приватности и игр.
+  Данные остаются у компьютера клиента, поддержку ведёт автор продукта.
+url: https://aether-st.github.io
+baseurl: ""
+lang: ru
+
+# Служебные файлы не должны попадать на сайт
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# Значения по умолчанию для всех страниц
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+contacts:
+  telegram: https://t.me/Ish1ra
+  telegram_label: "@Ish1ra"
+  email: simayory74@gmail.com
+  github: https://github.com/aether-st
+  founder_github: https://github.com/sima-lang

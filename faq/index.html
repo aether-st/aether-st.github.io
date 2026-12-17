@@ -1,0 +1,41 @@
+---
+layout: default
+title: Частые вопросы
+description: >-
+  Что спрашивают до покупки: уходят ли данные в облако, работает ли на Windows,
+  что делать, если уже есть 1С, как проходит оплата и что будет после окончания лицензии.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Вопросы</p>
+    <h1>Что спрашивают до покупки</h1>
+    <p class="lead">Собрали вопросы, которые задают чаще всего. Если своего не нашли —
+      напишите в Telegram, ответим по существу.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="faq">
+      {% for item in site.data.faq %}
+      <details>
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a | strip_newlines }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Остались вопросы?</h2>
+      <p>Напишите в Telegram — отвечаем в течение дня, консультация бесплатная.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>
+        <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">Услуги и цены</a>
+      </div>
+    </div>
+  </div>
+</section>

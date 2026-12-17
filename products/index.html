@@ -1,0 +1,81 @@
+---
+layout: default
+title: Продукты
+description: >-
+  Продукты Aether Studio: коммерческий ASB для учёта в малом бизнесе, открытые проекты
+  под лицензией MIT и игра. Разделы не смешиваются.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Продукты</p>
+    <h1>Что у нас готово</h1>
+    <p class="lead">Мы не смешиваем коммерческие продукты с открытым кодом: ниже три отдельных
+      раздела. У каждого проекта в репозитории есть раздел ограничений — что не поддерживается
+      и кому решение не подойдёт.</p>
+  </div>
+</section>
+
+{% for group in site.data.products %}
+<section class="section-tight">
+  <div class="wrap">
+    <div class="group-head">
+      <h2>{{ group.group }}</h2>
+      <span>{{ group.note }}</span>
+    </div>
+
+    {% if group.kind == 'commercial' %}{% for item in group.items %}
+    <article class="feature reveal">
+      <div>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.summary | strip_newlines }}</p>
+        <ul>{% for line in item.features %}<li>{{ line }}</li>{% endfor %}</ul>
+        <div class="links">
+          <a href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
+          <a href="{{ item.release }}">Скачать сборку</a>
+          <a href="{{ item.repo }}">Репозиторий</a>
+        </div>
+      </div>
+      <picture>
+        <source srcset="{{ item.image | relative_url }}" type="image/webp">
+        <img src="{{ item.image_fallback | relative_url }}" alt="{{ item.alt }}" loading="lazy">
+      </picture>
+    </article>
+    {% endfor %}{% else %}
+    <div class="product-grid two">
+      {% for item in group.items %}
+      <article class="card product reveal">
+        <div class="badges"><span class="badge{% if group.kind == 'open' %} badge-oss{% else %} badge-dev{% endif %}">{{ item.status }}</span></div>
+        {% if item.image %}
+        <picture>
+          <source srcset="{{ item.image | relative_url }}" type="image/webp">
+          <img src="{{ item.image_fallback | relative_url }}" alt="{{ item.alt }}" loading="lazy">
+        </picture>
+        {% endif %}
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.summary | strip_newlines }}</p>
+        <div class="links">
+          {% if item.release %}<a href="{{ item.release }}">Скачать</a>{% endif %}
+          {% if item.repo %}<a href="{{ item.repo }}">Репозиторий</a>{% endif %}
+          {% if item.url %}<a href="{{ item.url }}">Подробнее</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<section>
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Не нашли, что искали?</h2>
+      <p>Мы берём и заказные задачи: автоматизация учёта и отчётов, десктопные утилиты,
+        расширения для браузера, интеграции с кассами, банками и ОФД.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{ site.contacts.telegram }}">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">Услуги и цены</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,30 +1,18 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Страница не найдена — Aether Studio</title>
-<meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">404</p>
-      <h1>Такой страницы нет</h1>
-      <p class="lead">Возможно, ссылка устарела или в адресе опечатка. Начните с главной —
-        там услуги, продукты и контакты.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/">На главную</a>
-        <a class="btn btn-ghost" href="https://github.com/aether-st">GitHub студии</a>
-      </div>
+---
+layout: default
+title: Страница не найдена
+permalink: /404.html
+description: Такой страницы на сайте нет.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">404</p>
+    <h1>Такой страницы нет</h1>
+    <p class="lead">Возможно, ссылка устарела или в адресе опечатка.
+      Начните с главной — там услуги, продукты и контакты.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">На главную</a>
+      <a class="btn btn-ghost" href="{{ '/contacts/' | relative_url }}">Контакты</a>
     </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <div class="wrap"><span>© 2026 Aether Studio</span></div>
-</footer>
-</body>
-</html>
+  </div>
+</section>

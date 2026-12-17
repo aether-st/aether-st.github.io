@@ -1,0 +1,11 @@
+# Меню сайта: один список — используется и в шапке, и в подвале
+- title: Продукты
+  url: /products/
+- title: Услуги и цены
+  url: /services/
+- title: О студии
+  url: /about/
+- title: Вопросы
+  url: /faq/
+- title: Контакты
+  url: /contacts/
