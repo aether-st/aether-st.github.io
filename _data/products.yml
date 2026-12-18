@@ -63,6 +63,9 @@
     - short: Ghost Browser
       name: Ghost Browser
       repo: "https://github.com/aether-st/Ghost-Browser"
+      image: /assets/screens/ghost-start.webp
+      image_fallback: /assets/ghost-start.jpg
+      alt: "Ghost Browser — стартовая страница с артом проекта"
       status: в разработке · MIT
       summary: >-
         Браузер, который ведёт трафик через Tor, блокирует выход в сеть без подтверждённого Tor
