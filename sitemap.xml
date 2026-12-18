@@ -10,4 +10,11 @@ permalink: /sitemap.xml
     <changefreq>monthly</changefreq>
     <priority>{% if p.url == '/' %}1.0{% else %}0.8{% endif %}</priority>
   </url>
-{% endif %}{% endfor %}</urlset>
+{% endif %}{% endfor %}{# статьи: site.html_pages их не включает #}
+{% for post in site.posts %}  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+{% endfor %}</urlset>

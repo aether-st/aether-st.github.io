@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">
+        <a href="{{ '/articles/' | relative_url }}">Статьи</a>
+        · {{ page.date | date: "%d.%m.%Y" }}
+      </p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description | strip_newlines }}</p>{% endif %}
+      <p class="post-meta">
+        {{ content | number_of_words | divided_by: 180 | plus: 1 }} мин чтения
+        {%- if page.tags %} · {{ page.tags | join: " · " }}{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap post-body">
+    {{ content }}
+  </div>
+
+  <div class="wrap">
+    <div class="card post-cta reveal">
+      <h2>Остались вопросы по вашей ситуации?</h2>
+      <p>Опишите задачу — отвечает основатель студии, обычно в течение дня.
+        Консультация бесплатная, даже если в итоге ничего покупать не будете.</p>
+      {% include lead-form.html %}
+    </div>
+
+    <p class="post-back">
+      <a href="{{ '/articles/' | relative_url }}">← Все статьи</a>
+      {%- if page.tags %} · темы: {{ page.tags | join: ", " }}{% endif %}
+    </p>
+  </div>
+</article>

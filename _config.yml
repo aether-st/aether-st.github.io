@@ -26,6 +26,13 @@ defaults:
       path: ""
     values:
       layout: default
+  # Статьи: свой макет и адрес /articles/<короткое-имя>/
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /articles/:title/
 
 contacts:
   telegram: https://t.me/Ish1ra

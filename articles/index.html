@@ -1,0 +1,50 @@
+---
+layout: default
+title: Статьи
+description: >-
+  Практические статьи для небольшого бизнеса: как пережить атаку на сайт, как не
+  потерять данные и где их держать — локально или в облаке.
+permalink: /articles/
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Статьи</p>
+    <h1>Что делать, чтобы бизнес не встал</h1>
+    <p class="lead">Короткие разборы без паники и продаж: доступность, сохранность данных,
+      доступы. Пишем только то, что проверяли на своих проектах и на задачах клиентов.</p>
+    <p class="muted-small">
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a> — новые статьи без почты, подписок и куки.
+    </p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    {% if site.posts.size == 0 %}
+    <p class="lead">Первая статья уже пишется.</p>
+    {% else %}
+    <div class="post-list">
+      {% for post in site.posts %}
+      <a class="post-item reveal" href="{{ post.url | relative_url }}">
+        <span class="post-date">{{ post.date | date: "%d.%m.%Y" }}</span>
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.description | strip_newlines }}</p>
+        <span class="post-more">{{ post.content | number_of_words | divided_by: 180 | plus: 1 }} мин чтения →</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>Нужна помощь с вашей задачей?</h2>
+      <p>Заполните три поля — текст соберётся сам, и откроется Telegram или почтовая программа.
+        Если удобнее написать сразу — вот
+        <a href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>.</p>
+      {% include lead-form.html %}
+    </div>
+  </div>
+</section>
