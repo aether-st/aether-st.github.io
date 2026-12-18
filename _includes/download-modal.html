@@ -1,0 +1,15 @@
+{%- comment -%}
+  Окно «Скачать»: показывает версии и платформы, а ссылки ведут прямо на файл —
+  страница GitHub не открывается. Данные берутся из _data/downloads.yml, который
+  собирается скриптом scripts/update_downloads.py (см. GitHub Action).
+{%- endcomment -%}
+{% if site.data.downloads and site.data.downloads != empty %}
+<script type="application/json" id="downloads-data">{{ site.data.downloads | jsonify }}</script>
+<div class="modal" id="download-modal" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="download-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+    <div class="modal-body" id="download-body"></div>
+  </div>
+</div>
+{% endif %}

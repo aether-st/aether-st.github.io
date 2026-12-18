@@ -1,0 +1,125 @@
+# Список сборок для окна «Скачать».
+#
+# Файл собирается автоматически: scripts/update_downloads.py
+# (запускается GitHub Action по расписанию и вручную). Руками править можно,
+# но следующие обновления перезапишут файл.
+# Обновлено: 2026-12-18 00:56 UTC
+
+"ASB":
+  title: "ASB — учёт для малого бизнеса"
+  hint: "Windows и Linux. Лицензия оформляется отдельно — цены в разделе «Услуги»."
+  versions:
+    - tag: "v1.3.1"
+      date: "2026-12-16"
+      latest: true
+      notes: "https://github.com/aether-st/ASB/releases/tag/v1.3.1"
+      files:
+        - platform: "Linux"
+          label: "Linux"
+          name: "ASB"
+          size: "38.7 МБ"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.1/ASB"
+        - platform: "Windows"
+          label: "Windows 10/11"
+          name: "ASB.exe"
+          size: "22.0 МБ"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.1/ASB.exe"
+      checksums:
+        - name: "SHA256SUMS.txt"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.1/SHA256SUMS.txt"
+    - tag: "v1.3.0"
+      date: "2026-12-16"
+      latest: false
+      notes: "https://github.com/aether-st/ASB/releases/tag/v1.3.0"
+      files:
+        - platform: "Linux"
+          label: "Linux"
+          name: "ASB"
+          size: "38.7 МБ"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.0/ASB"
+        - platform: "Windows"
+          label: "Windows 10/11"
+          name: "ASB.exe"
+          size: "21.7 МБ"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.0/ASB.exe"
+      checksums:
+        - name: "SHA256SUMS.txt"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.3.0/SHA256SUMS.txt"
+    - tag: "v1.0.0"
+      date: "2026-12-10"
+      latest: false
+      notes: "https://github.com/aether-st/ASB/releases/tag/v1.0.0"
+      files:
+        - platform: "Linux"
+          label: "Linux"
+          name: "ASB"
+          size: "39.5 МБ"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.0.0/ASB"
+      checksums:
+        - name: "ASB.sha256"
+          url: "https://github.com/aether-st/ASB/releases/download/v1.0.0/ASB.sha256"
+
+"RU Translator":
+  title: "GitHub RU Translator"
+  hint: "Расширение для браузера: ставится распакованным или как архив расширения."
+  versions:
+    - tag: "v1.2.0"
+      date: "2026-12-17"
+      latest: true
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.2.0"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "66 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.0/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "67 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.0/firefox.zip"
+    - tag: "v1.1.0"
+      date: "2026-12-17"
+      latest: false
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.1.0"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "62 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.1.0/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "63 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.1.0/firefox.zip"
+    - tag: "v1.0.1"
+      date: "2026-12-11"
+      latest: false
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.0.1"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "59 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.1/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "60 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.1/firefox.zip"
+    - tag: "v1.0.0"
+      date: "2026-12-11"
+      latest: false
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.0.0"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "59 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.0/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "59 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.0/firefox.zip"

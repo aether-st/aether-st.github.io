@@ -29,9 +29,11 @@ description: >-
         <h3>{{ item.name }}</h3>
         <p>{{ item.summary | strip_newlines }}</p>
         <ul>{% for line in item.features %}<li>{{ line }}</li>{% endfor %}</ul>
+        {% assign dl = site.data.downloads[item.short] %}
         <div class="links">
           <a href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
-          <a href="{{ item.release }}">Скачать сборку</a>
+          {% if dl %}<button class="link-button" type="button" data-download="{{ item.short }}">Скачать сборку</button>
+          {% elsif item.release %}<a href="{{ item.release }}">Скачать сборку</a>{% endif %}
           <a href="{{ item.repo }}">Репозиторий</a>
         </div>
       </div>
@@ -53,8 +55,10 @@ description: >-
         {% endif %}
         <h3>{{ item.name }}</h3>
         <p>{{ item.summary | strip_newlines }}</p>
+        {% assign dl = site.data.downloads[item.short] %}
         <div class="links">
-          {% if item.release %}<a href="{{ item.release }}">Скачать</a>{% endif %}
+          {% if dl %}<button class="link-button" type="button" data-download="{{ item.short }}">Скачать</button>
+          {% elsif item.release %}<a href="{{ item.release }}">Скачать</a>{% endif %}
           {% if item.repo %}<a href="{{ item.repo }}">Репозиторий</a>{% endif %}
           {% if item.url %}<a href="{{ item.url }}">Подробнее</a>{% endif %}
         </div>

@@ -80,9 +80,11 @@ description: >-
         <ul>
           {% for line in item.features %}<li>{{ line }}</li>{% endfor %}
         </ul>
+        {% assign dl = site.data.downloads[item.short] %}
         <div class="cta-row">
           <a class="btn btn-primary" href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
-          <a class="btn btn-ghost" href="{{ item.release }}">Скачать сборку</a>
+          {% if dl %}<button class="btn btn-ghost" type="button" data-download="{{ item.short }}">Скачать сборку</button>
+          {% elsif item.release %}<a class="btn btn-ghost" href="{{ item.release }}">Скачать сборку</a>{% endif %}
         </div>
       </div>
       <picture>

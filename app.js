@@ -1,8 +1,9 @@
 /* ==========================================================================
    Aether Studio — скрипты сайта
    --------------------------------------------------------------------------
-   Четыре задачи: мобильное меню, появление блоков при прокрутке, форма
-   заявки (собирает текст и открывает Telegram или почту) и год в подвале.
+   Пять задач: мобильное меню, появление блоков при прокрутке, форма заявки
+   (собирает текст и открывает Telegram или почту), окно «Скачать» с версиями
+   и платформами и год в подвале.
    Если JavaScript отключён, страница полностью читается: меню доступно
    как обычные якорные ссылки, блоки видны (класс .reveal не добавлен).
    ========================================================================== */
@@ -232,6 +233,141 @@
         say('Открываем почтовую программу с готовым письмом. Если ничего не произошло, ' +
             'напишите на ' + mailBase + ' — текст уже готов, нажмите «Скопировать текст».', 'ok');
       }
+    });
+  }
+
+  /* ------------------------------------------------------ окно «Скачать» -- */
+  /* Версии и платформы показываем в окне, а ссылки ведут прямо на файл:
+     страница GitHub при скачивании не открывается. Данные — из _data/downloads.yml
+     (обычный JSON рядом со страницей, никаких запросов к GitHub из браузера). */
+  var downloadsNode = document.getElementById('downloads-data');
+  var modal = document.getElementById('download-modal');
+
+  if (downloadsNode && modal) {
+    var catalog = {};
+    try {
+      catalog = JSON.parse(downloadsNode.textContent) || {};
+    } catch (error) {
+      catalog = {};
+    }
+
+    var modalBody = document.getElementById('download-body');
+    var triggerElement = null;
+
+    function make(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function climb(node, attr) {
+      while (node && node !== document) {
+        if (node.getAttribute && node.getAttribute(attr) !== null) return node;
+        node = node.parentNode;
+      }
+      return null;
+    }
+
+    function prettyDate(value) {
+      if (!value || value.length < 10) return '';
+      return value.slice(8, 10) + '.' + value.slice(5, 7) + '.' + value.slice(0, 4);
+    }
+
+    function buildProduct(key) {
+      var product = catalog[key];
+      if (!product) return null;
+
+      var fragment = document.createDocumentFragment();
+      fragment.appendChild(make('h2', 'modal-title', product.title));
+      fragment.appendChild(make('p', 'modal-hint', product.hint || ''));
+
+      var list = make('div', 'release-list');
+      (product.versions || []).forEach(function (version, index) {
+        var item = make('details', 'release');
+        if (index === 0) item.setAttribute('open', 'open');
+
+        var summary = make('summary', 'release-head');
+        summary.appendChild(make('b', null, version.tag || 'версия'));
+        if (version.date) summary.appendChild(make('span', 'release-date', prettyDate(version.date)));
+        if (version.latest) summary.appendChild(make('span', 'badge badge-hot', 'последняя'));
+        item.appendChild(summary);
+
+        (version.files || []).forEach(function (file) {
+          var row = make('div', 'file-row');
+          var info = make('div', 'file-info');
+          info.appendChild(make('b', null, file.label || file.platform));
+          info.appendChild(make('span', 'file-name', file.name + (file.size ? ' · ' + file.size : '')));
+          row.appendChild(info);
+
+          var link = make('a', 'btn btn-primary btn-small', 'Скачать');
+          link.setAttribute('href', file.url);
+          link.setAttribute('download', '');
+          link.setAttribute('rel', 'noopener');
+          row.appendChild(link);
+          item.appendChild(row);
+        });
+
+        var foot = make('p', 'release-foot');
+        var footLinks = [];
+        (version.checksums || []).forEach(function (sum) {
+          var check = make('a', null, sum.name);
+          check.setAttribute('href', sum.url);
+          check.setAttribute('rel', 'noopener');
+          footLinks.push(check);
+        });
+        if (version.notes) {
+          var notes = make('a', null, 'что нового в этой версии');
+          notes.setAttribute('href', version.notes);
+          notes.setAttribute('rel', 'noopener');
+          footLinks.push(notes);
+        }
+        footLinks.forEach(function (link, index) {
+          if (index) foot.appendChild(make('span', null, ' · '));
+          foot.appendChild(link);
+        });
+        if (foot.childNodes.length) item.appendChild(foot);
+
+        list.appendChild(item);
+      });
+      fragment.appendChild(list);
+
+      fragment.appendChild(make('p', 'modal-note',
+        'Файл скачивается напрямую с серверов GitHub: страница репозитория не открывается. ' +
+        'Контрольная сумма — рядом с кнопкой, если она есть у релиза.'));
+      return fragment;
+    }
+
+    function openModal(key, trigger) {
+      var content = buildProduct(key);
+      if (!content) return;
+      triggerElement = trigger || null;
+      modalBody.textContent = '';
+      modalBody.appendChild(content);
+      modal.hidden = false;
+      document.documentElement.classList.add('modal-open');
+      var closeButton = modal.querySelector('.modal-close');
+      if (closeButton) closeButton.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.documentElement.classList.remove('modal-open');
+      if (triggerElement && triggerElement.focus) triggerElement.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+      var opener = climb(event.target, 'data-download');
+      if (opener) {
+        event.preventDefault();
+        openModal(opener.getAttribute('data-download'), opener);
+        return;
+      }
+      if (climb(event.target, 'data-modal-close')) closeModal();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
     });
   }
 
