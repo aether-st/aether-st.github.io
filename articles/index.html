@@ -12,9 +12,26 @@ permalink: /articles/
     <h1>Что делать, чтобы бизнес не встал</h1>
     <p class="lead">Короткие разборы без паники и продаж: доступность, сохранность данных,
       доступы. Пишем только то, что проверяли на своих проектах и на задачах клиентов.</p>
-    <p class="muted-small">
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a> — новые статьи без почты, подписок и куки.
-    </p>
+    <div class="rss-box">
+      <div class="rss-text">
+        <b>RSS-лента</b>
+        <p>Новые статьи без почты, подписок и куки. Скопируйте адрес и вставьте его
+          в свою читалку — Feedly, Inoreader, Thunderbird, NetNewsWire. Читалка сама
+          будет приносить новые статьи.</p>
+        <code class="rss-url">{{ '/feed.xml' | absolute_url }}</code>
+      </div>
+      <div class="rss-actions">
+        <button class="btn btn-primary" type="button"
+                data-copy="{{ '/feed.xml' | absolute_url }}">Скопировать адрес</button>
+        <a class="btn btn-ghost" href="{{ '/feed.xml' | relative_url }}"
+           target="_blank" rel="noopener">Открыть файл ленты</a>
+      </div>
+    </div>
+    <p class="muted-small">Кнопка «Открыть файл ленты» показывает XML — так и должно быть:
+      это машинный формат для читалок, а не страница сайта.</p>
+    <p class="muted-small">Пишете свой проект? Смотрите
+      <a href="{{ '/indie/' | relative_url }}">направление для разработчиков</a> —
+      лицензии, защита от атак, приватность продукта.</p>
   </div>
 </section>
 

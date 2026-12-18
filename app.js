@@ -1,9 +1,9 @@
 /* ==========================================================================
    Aether Studio — скрипты сайта
    --------------------------------------------------------------------------
-   Пять задач: мобильное меню, появление блоков при прокрутке, форма заявки
+   Шесть задач: мобильное меню, появление блоков при прокрутке, форма заявки
    (собирает текст и открывает Telegram или почту), окно «Скачать» с версиями
-   и платформами и год в подвале.
+   и платформами, копирование адреса RSS и год в подвале.
    Если JavaScript отключён, страница полностью читается: меню доступно
    как обычные якорные ссылки, блоки видны (класс .reveal не добавлен).
    ========================================================================== */
@@ -235,6 +235,55 @@
       }
     });
   }
+
+  /* ------------------------------------------- копирование (адрес RSS) -- */
+  /* Кнопки с data-copy копируют текст и отвечают на нажатие: если ничего
+     не сообщить, пользователь считает кнопку сломанной. */
+  (function () {
+    function find(node) {
+      while (node && node !== document) {
+        if (node.getAttribute && node.getAttribute('data-copy') !== null) return node;
+        node = node.parentNode;
+      }
+      return null;
+    }
+
+    function put(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', 'readonly');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '0';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (error) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      if (ok) return true;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        return true;
+      }
+      return false;
+    }
+
+    document.addEventListener('click', function (event) {
+      var button = find(event.target);
+      if (!button) return;
+      event.preventDefault();
+      var done = put(button.getAttribute('data-copy'));
+      var original = button.getAttribute('data-label') || button.textContent;
+      button.setAttribute('data-label', original);
+      button.textContent = done ? 'Адрес скопирован' : 'Скопируйте вручную';
+      setTimeout(function () { button.textContent = original; }, 2200);
+    });
+  })();
 
   /* ------------------------------------------------------ окно «Скачать» -- */
   /* Версии и платформы показываем в окне, а ссылки ведут прямо на файл:
