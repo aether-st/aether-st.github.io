@@ -163,12 +163,13 @@ description: >-
     <div class="contact-card reveal">
       <p class="kicker">05 — Начать</p>
       <h2>Расскажите про свою задачу</h2>
-      <p>Покупка, внедрение, доработка или просто вопрос — быстрее всего в Telegram.
-        В первом сообщении полезно написать: чем занимаетесь, сколько человек работает
-        с товаром и что уже используете для учёта.</p>
+      <p>Заполните три поля — текст соберётся сам, и откроется Telegram или почтовая
+        программа. Полезно написать, чем занимаетесь, сколько человек работает с товаром
+        и что уже используете для учёта. Если удобнее написать сразу — вот
+        <a href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>.</p>
+      {% include lead-form.html %}
       <div class="cta-row">
-        <a class="btn btn-primary" href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>
-        <a class="btn btn-ghost" href="{{ '/contacts/' | relative_url }}">Все контакты</a>
+        <a class="btn btn-ghost" href="{{ '/contacts/' | relative_url }}">Все контакты и что написать</a>
       </div>
     </div>
   </div>

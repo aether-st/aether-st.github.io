@@ -624,3 +624,70 @@ code {
   h1 { font-size: 2rem; }
   .value-strip li { padding: 14px; }
 }
+
+/* ==========================================================================
+   Форма заявки
+   --------------------------------------------------------------------------
+   Ничего не отправляет на сервер: текст собирается в браузере и открывает
+   Telegram или почтовую программу (см. app.js). Стили — на тех же переменных,
+   что и остальной сайт, чтобы блок не выглядел чужеродным.
+   ========================================================================== */
+
+.lead-form { margin-top: 24px; }
+
+.lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-wide { grid-column: 1 / -1; }
+
+.field label {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+.lead-form input,
+.lead-form select,
+.lead-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .95rem;
+}
+
+.lead-form textarea { resize: vertical; min-height: 92px; }
+
+.lead-form input:focus,
+.lead-form select:focus,
+.lead-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, .18);
+}
+
+.lead-form .field-error { border-color: var(--warn); }
+
+.lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.lead-note { color: var(--muted); font-size: .88rem; margin: 14px 0 0; }
+.lead-note.ok { color: var(--ok); }
+.lead-note.warn { color: var(--warn); }
+
+@media (max-width: 720px) {
+  .lead-grid { grid-template-columns: 1fr; }
+  .lead-actions .btn { flex: 1 1 100%; text-align: center; }
+}

@@ -1,0 +1,59 @@
+{%- comment -%}
+  Форма заявки. Ничего не отправляет на сервер: текст собирается в браузере и
+  открывает Telegram или почтовую программу. Адреса берутся из _config.yml,
+  поэтому менять их нужно только там.
+{%- endcomment -%}
+<form class="lead-form" id="lead-form" novalidate
+      data-telegram="{{ site.contacts.telegram }}"
+      data-email="{{ site.contacts.email }}"
+      data-telegram-label="{{ site.contacts.telegram_label }}">
+  <div class="lead-grid">
+    <div class="field">
+      <label for="lead-name">Как к вам обращаться</label>
+      <input type="text" id="lead-name" name="name" autocomplete="name"
+             placeholder="Имя" required>
+    </div>
+    <div class="field">
+      <label for="lead-topic">Что нужно</label>
+      <select id="lead-topic" name="topic">
+        <option value="ASB — учёт для малого бизнеса">ASB — учёт для малого бизнеса</option>
+        <option value="Касса и чеки в ОФД">Касса и чеки в ОФД</option>
+        <option value="Внедрение и перенос данных">Внедрение и перенос данных</option>
+        <option value="Доработка под свой процесс">Доработка под свой процесс</option>
+        <option value="Ghost Browser — приватный браузер">Ghost Browser — приватный браузер</option>
+        <option value="Fitz — ассистент на рабочем столе">Fitz — ассистент на рабочем столе</option>
+        <option value="Aether Sentinel — сканер сети">Aether Sentinel — сканер сети</option>
+        <option value="Другое">Другое</option>
+      </select>
+    </div>
+    <div class="field field-wide">
+      <label for="lead-message">Коротко о задаче</label>
+      <textarea id="lead-message" name="message" rows="3" required
+        placeholder="Например: нужен учёт для кофейни, два продавца, чеки в ОФД"></textarea>
+    </div>
+    <div class="field field-wide">
+      <label for="lead-contact">Как с вами связаться</label>
+      <input type="text" id="lead-contact" name="contact" required
+             placeholder="Telegram, телефон или почта">
+    </div>
+  </div>
+
+  <div class="lead-actions">
+    <button class="btn btn-primary" type="button" data-lead="telegram">Написать в Telegram</button>
+    <button class="btn btn-ghost" type="button" data-lead="email">Отправить на почту</button>
+    <button class="btn btn-ghost" type="button" data-lead="copy">Скопировать текст</button>
+  </div>
+
+  <p class="lead-note" id="lead-status" role="status" aria-live="polite">
+    Ничего не уходит на сервер: текст собирается в вашем браузере и открывает
+    Telegram или почтовую программу. Отправляете вы сами.
+  </p>
+
+  <noscript>
+    <p class="lead-note">JavaScript выключен, поэтому форма не соберёт текст.
+      Напишите напрямую:
+      <a href="{{ site.contacts.telegram }}">Telegram {{ site.contacts.telegram_label }}</a>
+      или <a href="mailto:{{ site.contacts.email }}">{{ site.contacts.email }}</a>.
+    </p>
+  </noscript>
+</form>
