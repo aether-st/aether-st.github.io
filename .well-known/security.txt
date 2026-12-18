@@ -1,0 +1,6 @@
+Contact: mailto:simayory74@gmail.com
+Contact: https://t.me/Ish1ra
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: ru, en
+Canonical: https://aetherst.ru/.well-known/security.txt
+Policy: https://aetherst.ru/privacy/

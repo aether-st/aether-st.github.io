@@ -1,5 +1,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- comment -%}
+  GitHub Pages не даёт задавать HTTP-заголовки, поэтому часть политик
+  выставляем мета-тегами. Что сюда НЕ попадает (только заголовками):
+  frame-ancestors, X-Content-Type-Options и Permissions-Policy — их браузеры
+  из мета-тегов не читают. Для полного набора нужен прокси вроде Cloudflare.
+  Политика подобрана под сайт: он принципиально не грузит ничего извне.
+{%- endcomment -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {% if page.is_home %}
 <title>{{ site.title }} — {{ site.tagline }}</title>
 {% elsif page.layout == 'post' %}
