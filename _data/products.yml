@@ -9,7 +9,7 @@
       repo: "https://github.com/aether-st/ASB"
       release: "https://github.com/aether-st/ASB/releases/latest"
       image: /assets/asb-hero.webp
-      image_fallback: /assets/asb-hero.png
+      image_fallback: /assets/asb-hero.jpg
       alt: "ASB — экран «Сегодня»: выручка, прибыль и остатки"
       status: продаётся
       platforms: Windows · Linux
