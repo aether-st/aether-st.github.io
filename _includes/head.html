@@ -10,7 +10,11 @@
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/favicon-64.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
-<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+{%- comment -%}
+  ?v= — сброс кэша: GitHub Pages отдаёт файлы с max-age=600, и без этого
+  браузер держит старые стили и скрипт до десяти минут после обновления сайта.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">

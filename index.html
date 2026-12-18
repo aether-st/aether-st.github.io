@@ -86,6 +86,7 @@ description: >-
           {% if dl %}<button class="btn btn-ghost" type="button" data-download="{{ item.short }}">Скачать сборку</button>
           {% elsif item.release %}<a class="btn btn-ghost" href="{{ item.release }}">Скачать сборку</a>{% endif %}
         </div>
+        {% if dl.meta %}<p class="download-meta">{{ dl.meta }}</p>{% endif %}
       </div>
       <picture>
         <source srcset="{{ item.image | relative_url }}" type="image/webp">

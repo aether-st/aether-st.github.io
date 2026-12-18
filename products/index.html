@@ -30,12 +30,13 @@ description: >-
         <p>{{ item.summary | strip_newlines }}</p>
         <ul>{% for line in item.features %}<li>{{ line }}</li>{% endfor %}</ul>
         {% assign dl = site.data.downloads[item.short] %}
-        <div class="links">
-          <a href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
-          {% if dl %}<button class="link-button" type="button" data-download="{{ item.short }}">Скачать сборку</button>
-          {% elsif item.release %}<a href="{{ item.release }}">Скачать сборку</a>{% endif %}
-          <a href="{{ item.repo }}">Репозиторий</a>
+        <div class="cta-row">
+          {% if dl %}<button class="btn btn-primary" type="button" data-download="{{ item.short }}">Скачать сборку</button>
+          {% elsif item.release %}<a class="btn btn-primary" href="{{ item.release }}">Скачать сборку</a>{% endif %}
+          <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
         </div>
+        {% if dl.meta %}<p class="download-meta">{{ dl.meta }}</p>{% endif %}
+        <div class="links"><a href="{{ item.repo }}">Репозиторий</a></div>
       </div>
       <picture>
         <source srcset="{{ item.image | relative_url }}" type="image/webp">
@@ -56,12 +57,13 @@ description: >-
         <h3>{{ item.name }}</h3>
         <p>{{ item.summary | strip_newlines }}</p>
         {% assign dl = site.data.downloads[item.short] %}
-        <div class="links">
-          {% if dl %}<button class="link-button" type="button" data-download="{{ item.short }}">Скачать</button>
-          {% elsif item.release %}<a href="{{ item.release }}">Скачать</a>{% endif %}
-          {% if item.repo %}<a href="{{ item.repo }}">Репозиторий</a>{% endif %}
-          {% if item.url %}<a href="{{ item.url }}">Подробнее</a>{% endif %}
+        <div class="cta-row">
+          {% if dl %}<button class="btn btn-ghost" type="button" data-download="{{ item.short }}">Скачать</button>
+          {% elsif item.release %}<a class="btn btn-ghost" href="{{ item.release }}">Скачать</a>{% endif %}
+          {% if item.url %}<a class="btn btn-ghost" href="{{ item.url }}">Подробнее</a>{% endif %}
         </div>
+        {% if dl.meta %}<p class="download-meta">{{ dl.meta }}</p>{% endif %}
+        {% if item.repo %}<div class="links"><a href="{{ item.repo }}">Репозиторий</a></div>{% endif %}
       </article>
       {% endfor %}
     </div>

@@ -282,13 +282,57 @@
       fragment.appendChild(make('h2', 'modal-title', product.title));
       fragment.appendChild(make('p', 'modal-hint', product.hint || ''));
 
+      /* Скриншоты: видно, что именно скачиваешь. Картинки лежат у нас,
+         никаких обращений к сторонним сервисам. */
+      if (product.screens && product.screens.length) {
+        fragment.appendChild(make('h3', 'modal-sub', 'Как это выглядит'));
+        var gallery = make('div', 'modal-screens');
+        product.screens.forEach(function (screen) {
+          var shot = make('a', 'screen');
+          shot.setAttribute('href', screen.thumb);
+          shot.setAttribute('target', '_blank');
+          shot.setAttribute('rel', 'noopener');
+          var image = make('img');
+          image.setAttribute('src', screen.thumb);
+          image.setAttribute('alt', screen.title || '');
+          image.setAttribute('loading', 'lazy');
+          shot.appendChild(image);
+          if (screen.title) shot.appendChild(make('span', null, screen.title));
+          gallery.appendChild(shot);
+        });
+        fragment.appendChild(gallery);
+      }
+
+      /* Проект живёт не на GitHub (например, игра на itch.io): показываем честную
+         внешнюю ссылку, а не кнопку, которая ничего не скачивает. */
+      if (product.external && product.external.length) {
+        fragment.appendChild(make('h3', 'modal-sub', 'Где взять'));
+        product.external.forEach(function (item) {
+          var row = make('div', 'file-row');
+          var info = make('div', 'file-info');
+          info.appendChild(make('b', null, item.label));
+          info.appendChild(make('span', 'file-name', item.name));
+          row.appendChild(info);
+          var go = make('a', 'btn btn-primary', 'Открыть');
+          go.setAttribute('href', item.url);
+          go.setAttribute('target', '_blank');
+          go.setAttribute('rel', 'noopener');
+          row.appendChild(go);
+          fragment.appendChild(row);
+          if (item.note) fragment.appendChild(make('p', 'release-foot', item.note));
+        });
+      }
+
+      if (product.versions && product.versions.length) {
+        fragment.appendChild(make('h3', 'modal-sub', 'Скачать'));
+      }
       var list = make('div', 'release-list');
       (product.versions || []).forEach(function (version, index) {
         var item = make('details', 'release');
         if (index === 0) item.setAttribute('open', 'open');
 
         var summary = make('summary', 'release-head');
-        summary.appendChild(make('b', null, version.tag || 'версия'));
+        summary.appendChild(make('b', null, version.current ? 'текущее состояние' : (version.tag || 'версия')));
         if (version.date) summary.appendChild(make('span', 'release-date', prettyDate(version.date)));
         if (version.latest) summary.appendChild(make('span', 'badge badge-hot', 'последняя'));
         item.appendChild(summary);
@@ -333,8 +377,9 @@
       fragment.appendChild(list);
 
       fragment.appendChild(make('p', 'modal-note',
-        'Файл скачивается напрямую с серверов GitHub: страница репозитория не открывается. ' +
-        'Контрольная сумма — рядом с кнопкой, если она есть у релиза.'));
+        'Файлы скачиваются напрямую: страница GitHub не открывается. ' +
+        'Где есть контрольная сумма — она рядом с кнопкой. Архив исходников ' +
+        'пригодится, если готовой сборки для вашей системы нет.'));
       return fragment;
     }
 
