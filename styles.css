@@ -24,6 +24,9 @@
   --wrap: 1120px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+  /* Сайт тёмный, поэтому и нативные контролы (выпадающий список, скроллбары,
+     автозаполнение) должны быть тёмными: без этого select рисуется светлым. */
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -633,7 +636,12 @@ code {
    что и остальной сайт, чтобы блок не выглядел чужеродным.
    ========================================================================== */
 
-.lead-form { margin-top: 24px; }
+.lead-form {
+  margin-top: 24px;
+  /* Ширина как у заголовка и абзаца блока (у них max-width: 620px):
+     иначе форма шире текста и блок выглядит рвано. */
+  max-width: 640px;
+}
 
 .lead-grid {
   display: grid;
@@ -655,6 +663,7 @@ code {
 .lead-form select,
 .lead-form textarea {
   width: 100%;
+  min-height: 48px;              /* одинаковая высота у поля и списка */
   padding: 12px 14px;
   background: var(--bg-soft);
   color: var(--text);
@@ -662,7 +671,23 @@ code {
   border-radius: var(--radius-sm);
   font: inherit;
   font-size: .95rem;
+  line-height: 1.4;
 }
+
+/* Свой вид у выпадающего списка: системная стрелка в тёмной теме смотрится чужой */
+.lead-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa8bf' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+}
+
+/* Подсказки в полях: без этого браузер рисует их слишком тёмными */
+.lead-form ::placeholder { color: var(--muted); opacity: .8; }
+.lead-form select option { background: var(--panel); color: var(--text); }
 
 .lead-form textarea { resize: vertical; min-height: 92px; }
 
@@ -674,7 +699,10 @@ code {
   box-shadow: 0 0 0 3px rgba(56, 189, 248, .18);
 }
 
-.lead-form .field-error { border-color: var(--warn); }
+.lead-form .field-error {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, .16);
+}
 
 .lead-actions {
   display: flex;
@@ -683,11 +711,37 @@ code {
   margin-top: 18px;
 }
 
-.lead-note { color: var(--muted); font-size: .88rem; margin: 14px 0 0; }
-.lead-note.ok { color: var(--ok); }
-.lead-note.warn { color: var(--warn); }
+.lead-note {
+  color: var(--muted);
+  font-size: .88rem;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  max-width: 640px;
+}
+.lead-note.ok { color: var(--ok); border-left-color: var(--ok); }
+.lead-note.warn { color: var(--warn); border-left-color: var(--warn); background: rgba(251, 191, 36, .07); }
 
 @media (max-width: 720px) {
   .lead-grid { grid-template-columns: 1fr; }
   .lead-actions .btn { flex: 1 1 100%; text-align: center; }
+}
+
+/* Поле с готовым текстом — если скопировать автоматически не удалось */
+.lead-manual {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.5;
+  resize: vertical;
 }

@@ -87,6 +87,11 @@
     var telegramBase = form.getAttribute('data-telegram') || '';
     var mailBase = form.getAttribute('data-email') || '';
     var required = ['lead-name', 'lead-message', 'lead-contact'];
+    var labels = {
+      'lead-name': 'имя',
+      'lead-message': 'описание задачи',
+      'lead-contact': 'контакт для ответа'
+    };
 
     function valueOf(id) {
       var field = document.getElementById(id);
@@ -115,7 +120,8 @@
         if (empty) missing.push(id);
       });
       if (missing.length) {
-        say('Заполните имя, задачу и контакт — иначе непонятно, кому отвечать.', 'warn');
+        say('Не хватает: ' + missing.map(function (id) { return labels[id]; }).join(', ') +
+          '. Заполните и нажмите кнопку снова.', 'warn');
         var first = document.getElementById(missing[0]);
         if (first) first.focus();
         return false;
@@ -123,26 +129,66 @@
       return true;
     }
 
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          say('Текст скопирован — вставьте его в чат или письмо.', 'ok');
-        }, function () {
-          say('Скопировать не получилось: выделите текст из полей вручную.', 'warn');
-        });
-        return;
-      }
+    /* Если ни один способ не сработал — показываем текст, чтобы выделить вручную.
+       Молчаливая кнопка хуже всего: пользователь думает, что она сломана. */
+    function showManual(text) {
+      if (!status) return;
+      say('Скопировать автоматически не получилось. Выделите текст ниже и нажмите Ctrl+C.', 'warn');
       var area = document.createElement('textarea');
       area.value = text;
+      area.rows = 5;
+      area.className = 'lead-manual';
+      status.parentNode.insertBefore(area, status.nextSibling);
+      area.focus();
+      area.select();
+    }
+
+    function copyText(text) {
+      /* Сначала синхронный способ: он отвечает сразу и не требует разрешений.
+         Асинхронный Clipboard API в части браузеров просто не отвечает —
+         кнопка при этом выглядела бы «мёртвой». */
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', 'readonly');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '0';
+      area.style.opacity = '0';
+      area.style.pointerEvents = 'none';
       document.body.appendChild(area);
       area.select();
+      area.setSelectionRange(0, text.length);
+      var copied = false;
       try {
-        document.execCommand('copy');
-        say('Текст скопирован — вставьте его в чат или письмо.', 'ok');
+        copied = document.execCommand('copy');
       } catch (error) {
-        say('Скопировать не получилось: выделите текст из полей вручную.', 'warn');
+        copied = false;
       }
       document.body.removeChild(area);
+
+      if (copied) {
+        say('Текст скопирован — вставьте его в чат или письмо.', 'ok');
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        /* Явный флаг, а не разбор класса сообщения: класс мог остаться «ok»
+           от предыдущего действия, и страховка молчала бы. */
+        var pending = true;
+        navigator.clipboard.writeText(text).then(function () {
+          pending = false;
+          say('Текст скопирован — вставьте его в чат или письмо.', 'ok');
+        }, function () {
+          pending = false;
+          showManual(text);
+        });
+        setTimeout(function () {
+          if (pending) showManual(text);
+        }, 1000);
+        return;
+      }
+
+      showManual(text);
     }
 
     /* Кнопку ищем вручную, поднимаясь по родителям: closest() есть не везде,
@@ -170,13 +216,21 @@
       var encoded = encodeURIComponent(buildText());
 
       if (action === 'telegram') {
-        window.open(telegramBase + '?text=' + encoded, '_blank', 'noopener');
-        say('Открыли Telegram. Если текст не подставился — нажмите «Скопировать текст».', 'ok');
+        var url = telegramBase + '?text=' + encoded;
+        var opened = window.open(url, '_blank', 'noopener');
+        /* Браузер мог заблокировать новую вкладку: тогда идём в ней же,
+           чтобы кнопка не выглядела «мёртвой». */
+        if (!opened) window.location.href = url;
+        say('Открываем Telegram. Если чат не появился — нажмите «Скопировать текст» ' +
+            'и вставьте его вручную.', 'ok');
       } else {
         window.location.href = 'mailto:' + mailBase +
           '?subject=' + encodeURIComponent('Заявка с сайта Aether') +
           '&body=' + encoded;
-        say('Открыли почтовую программу с готовым письмом.', 'ok');
+        /* Почтовой программы на компьютере может не быть — тогда mailto
+           визуально «ничего не делает». Поэтому сразу даём адрес и запасной путь. */
+        say('Открываем почтовую программу с готовым письмом. Если ничего не произошло, ' +
+            'напишите на ' + mailBase + ' — текст уже готов, нажмите «Скопировать текст».', 'ok');
       }
     });
   }
