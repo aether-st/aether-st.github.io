@@ -12,7 +12,10 @@
 {% if page.is_home %}
 <title>{{ site.title }} — {{ site.tagline }}</title>
 {% elsif page.layout == 'post' %}
-{# у статей длинные заголовки: название студии в title не помещается #}
+{%- comment -%}
+        У статей заголовки длинные: добавка с названием студии не помещается
+        в выдачу поисковиков, поэтому у статей title — только сам заголовок.
+      {%- endcomment -%}
 <title>{{ page.title }}</title>
 {% else %}
 <title>{{ page.title }} — {{ site.title }}</title>
