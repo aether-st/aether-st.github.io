@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# Служебные файлы Python (появляются при запуске скриптов)
+__pycache__/
+*.pyc
