@@ -98,44 +98,51 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--line);
 }
 
+/* Шапке нужно больше места, чем колонке текста: иначе семь пунктов меню
+   переносятся на вторую строку и шапка становится двухэтажной. */
+.site-header .wrap { max-width: 1240px; }
+
 .bar {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   min-height: 66px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--text);
   font-weight: 800;
   letter-spacing: .04em;
-  font-size: .95rem;
+  font-size: .9rem;
   text-decoration: none;
   white-space: nowrap;
 }
 .brand:hover { text-decoration: none; }
-.brand img { width: 28px; height: 28px; }
+.brand img { width: 24px; height: 24px; flex: none; }
 .brand span { color: var(--accent); }
 
 .nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
-  flex-wrap: wrap;
+  /* Никаких переносов: пункты обязаны идти в одну строку. Когда места
+     перестаёт хватать, меню уходит в «бургер» (см. медиа-запрос ниже). */
+  flex-wrap: nowrap;
 }
 .nav a {
   color: var(--muted);
-  padding: 8px 12px;
+  padding: 8px 9px;
   border-radius: 8px;
-  font-size: .92rem;
+  font-size: .88rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .nav a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
 
-.header-cta { display: inline-flex; }
+.header-cta { display: inline-flex; padding: 9px 14px; font-size: .88rem; flex: none; }
 .nav-toggle {
   display: none;
   margin-left: auto;
@@ -429,11 +436,13 @@ code {
     .studio img { width: 100%; max-width: 420px; }
 }
 
-@media (max-width: 720px) {
-  section { padding: 60px 0; }
-  .hero { padding: 64px 0 56px; }
+/* Меню уходит в «бургер» до того, как семь пунктов перестанут влезать
+   в одну строку: двухэтажная шапка выглядит как ошибка вёрстки, а
+   обрезанная справа кнопка — тем более. Порог с запасом ~60px на разницу
+   системных шрифтов (Windows и macOS считают ширину текста по-разному). */
+@media (max-width: 1080px) {
   .nav-toggle { display: inline-flex; }
-  .header-cta { display: none; }
+  .bar { position: relative; }
   .nav {
     display: none;
     position: absolute;
@@ -448,8 +457,13 @@ code {
   }
   .nav.open { display: flex; }
   .nav a { padding: 12px; }
+}
+
+@media (max-width: 720px) {
+  section { padding: 60px 0; }
+  .hero { padding: 64px 0 56px; }
+  .header-cta { display: none; }
   .site-header { position: sticky; }
-  .bar { position: relative; }
   .product-grid, .product-grid.two, .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .price-table td:last-child { white-space: normal; }
   .contact-card { padding: 24px; }
