@@ -975,7 +975,7 @@ html.modal-open { overflow: hidden; }
   transition: border-color .15s ease, transform .15s ease;
 }
 .post-item:hover { border-color: var(--line-strong); text-decoration: none; transform: translateY(-2px); }
-.post-item h2 { font-size: 1.2rem; margin: 6px 0 8px; }
+.post-item h2, .post-item h3 { font-size: 1.2rem; margin: 6px 0 8px; }
 .post-item p { color: var(--muted); margin: 0 0 12px; font-size: .96rem; }
 .post-date { color: var(--muted); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
 .post-more { color: var(--accent); font-size: .88rem; font-weight: 600; }

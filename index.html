@@ -175,10 +175,35 @@ description: >-
   </div>
 </section>
 
+<section id="articles">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">05 — Статьи</p>
+      <h2>Что стоит знать до покупки</h2>
+      <p>Пишем о том, что проверяли на своих проектах: сохранность данных, чеки,
+        защита от атак, лицензии. Без «десяти лучших программ» и без продаж.</p>
+    </div>
+    <div class="post-list">
+      {% for post in site.posts limit: 3 %}
+      <a class="post-item reveal" href="{{ post.url | relative_url }}">
+        <span class="post-date">{{ post.date | date: "%d.%m.%Y" }}</span>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.description | strip_newlines }}</p>
+        <span class="post-more">{{ post.content | number_of_words | divided_by: 180 | plus: 1 }} мин чтения →</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="{{ '/articles/' | relative_url }}">Все статьи</a>
+      <a class="btn btn-ghost" href="{{ '/feed.xml' | relative_url }}">RSS-лента</a>
+    </div>
+  </div>
+</section>
+
 <section id="cta">
   <div class="wrap">
     <div class="contact-card reveal">
-      <p class="kicker">05 — Начать</p>
+      <p class="kicker">06 — Начать</p>
       <h2>Расскажите про свою задачу</h2>
       <p>Заполните три поля — текст соберётся сам, и откроется Telegram или почтовая
         программа. Полезно написать, чем занимаетесь, сколько человек работает с товаром
