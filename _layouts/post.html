@@ -41,6 +41,21 @@ layout: default
       {% include lead-form.html %}
     </div>
 
+    {%- comment -%}Портальная механика: читатель не должен уходить после одной статьи.{%- endcomment -%}
+    {% assign shown = 0 %}
+    {% capture related %}{% for other in site.posts %}{% if other.url != page.url %}{% assign shared = false %}{% for tag in other.tags %}{% if page.tags contains tag %}{% assign shared = true %}{% endif %}{% endfor %}{% if shared and shown < 3 %}{% assign shown = shown | plus: 1 %}<a class="post-item-slim" href="{{ other.url | relative_url }}"><span>{{ other.date | date: "%d.%m.%Y" }}</span><b>{{ other.title }}</b></a>{% endif %}{% endif %}{% endfor %}{% endcapture %}
+    <div class="post-related">
+      <h2>{% if shown > 0 %}Похожие статьи{% else %}Другие статьи{% endif %}</h2>
+      {% if shown > 0 %}
+      {{ related }}
+      {% else %}
+      {% for other in site.posts limit: 3 %}{% if other.url != page.url %}
+      <a class="post-item-slim" href="{{ other.url | relative_url }}"><span>{{ other.date | date: "%d.%m.%Y" }}</span><b>{{ other.title }}</b></a>
+      {% endif %}{% endfor %}
+      {% endif %}
+      <p class="muted-small"><a href="{{ '/articles/' | relative_url }}">Все статьи</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS-лента</a></p>
+    </div>
+
     <p class="post-back">
       <a href="{{ '/articles/' | relative_url }}">← Все статьи</a>
       {%- if page.tags %} · темы: {{ page.tags | join: ", " }}{% endif %}
