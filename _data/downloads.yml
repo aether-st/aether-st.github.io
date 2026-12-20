@@ -3,7 +3,7 @@
 # Файл собирается автоматически: scripts/update_downloads.py
 # (запускается GitHub Action по расписанию и вручную).
 # Руками править можно, но следующее обновление перезапишет файл.
-# Обновлено: 2026-12-19 10:03 UTC
+# Обновлено: 2026-12-20 10:09 UTC
 
 "ASB":
   title: "ASB — учёт для малого бизнеса"
@@ -91,14 +91,74 @@
 "RU Translator":
   title: "GitHub RU Translator"
   hint: "Расширение для браузера: Chrome и Firefox."
-  meta: "v1.2.0 · Chrome 66 КБ · Firefox 67 КБ"
+  meta: "v1.2.3 · Chrome 66 КБ · Firefox 67 КБ"
   screens:
     - thumb: "/assets/screens/translator-demo.webp"
       title: "Перевод интерфейса GitHub"
   versions:
+    - tag: "v1.2.3"
+      date: "2026-12-19"
+      latest: true
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.2.3"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "66 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.3/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "67 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.3/firefox.zip"
+        - platform: "Исходный код"
+          label: "Исходный код"
+          name: "github-ru-translator-v1.2.3.zip"
+          size: ""
+          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.2.3.zip"
+    - tag: "v1.2.2"
+      date: "2026-12-19"
+      latest: false
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.2.2"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "66 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.2/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "67 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.2/firefox.zip"
+        - platform: "Исходный код"
+          label: "Исходный код"
+          name: "github-ru-translator-v1.2.2.zip"
+          size: ""
+          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.2.2.zip"
+    - tag: "v1.2.1"
+      date: "2026-12-19"
+      latest: false
+      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.2.1"
+      files:
+        - platform: "Chrome"
+          label: "Chrome / Edge"
+          name: "chrome.zip"
+          size: "66 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.1/chrome.zip"
+        - platform: "Firefox"
+          label: "Firefox"
+          name: "firefox.zip"
+          size: "66 КБ"
+          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.2.1/firefox.zip"
+        - platform: "Исходный код"
+          label: "Исходный код"
+          name: "github-ru-translator-v1.2.1.zip"
+          size: ""
+          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.2.1.zip"
     - tag: "v1.2.0"
       date: "2026-12-17"
-      latest: true
+      latest: false
       notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.2.0"
       files:
         - platform: "Chrome"
@@ -116,66 +176,6 @@
           name: "github-ru-translator-v1.2.0.zip"
           size: ""
           url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.2.0.zip"
-    - tag: "v1.1.0"
-      date: "2026-12-17"
-      latest: false
-      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.1.0"
-      files:
-        - platform: "Chrome"
-          label: "Chrome / Edge"
-          name: "chrome.zip"
-          size: "62 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.1.0/chrome.zip"
-        - platform: "Firefox"
-          label: "Firefox"
-          name: "firefox.zip"
-          size: "63 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.1.0/firefox.zip"
-        - platform: "Исходный код"
-          label: "Исходный код"
-          name: "github-ru-translator-v1.1.0.zip"
-          size: ""
-          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.1.0.zip"
-    - tag: "v1.0.1"
-      date: "2026-12-11"
-      latest: false
-      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.0.1"
-      files:
-        - platform: "Chrome"
-          label: "Chrome / Edge"
-          name: "chrome.zip"
-          size: "59 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.1/chrome.zip"
-        - platform: "Firefox"
-          label: "Firefox"
-          name: "firefox.zip"
-          size: "60 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.1/firefox.zip"
-        - platform: "Исходный код"
-          label: "Исходный код"
-          name: "github-ru-translator-v1.0.1.zip"
-          size: ""
-          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.0.1.zip"
-    - tag: "v1.0.0"
-      date: "2026-12-11"
-      latest: false
-      notes: "https://github.com/aether-st/github-ru-translator/releases/tag/v1.0.0"
-      files:
-        - platform: "Chrome"
-          label: "Chrome / Edge"
-          name: "chrome.zip"
-          size: "59 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.0/chrome.zip"
-        - platform: "Firefox"
-          label: "Firefox"
-          name: "firefox.zip"
-          size: "59 КБ"
-          url: "https://github.com/aether-st/github-ru-translator/releases/download/v1.0.0/firefox.zip"
-        - platform: "Исходный код"
-          label: "Исходный код"
-          name: "github-ru-translator-v1.0.0.zip"
-          size: ""
-          url: "https://github.com/aether-st/github-ru-translator/archive/refs/tags/v1.0.0.zip"
 
 "Fitz":
   title: "Fitz — ассистент на рабочем столе"
