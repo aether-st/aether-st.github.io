@@ -1,0 +1,226 @@
+---
+layout: default
+title: ASB — купить лицензию
+description: >-
+  Тарифы ASB: учёт и касса для малого бизнеса от 499 ₽ в месяц. Оплата картой через
+  ЮKassa, ключ приходит на почту за минуту, активация без интернета. Пробный период
+  3 дня без карты, возврат в течение 14 дней.
+---
+<link rel="stylesheet" href="{{ '/asb/buy.css' | relative_url }}">
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">ASB · покупка</p>
+    <h1>Скачать, попробовать, купить</h1>
+    <p class="lead">Одна лицензия — один компьютер. Ключ привязывается к вашему компьютеру
+      и работает без интернета: интернет нужен только чтобы оплатить и получить ключ.
+      Меняете компьютер — бесплатно выпустим новый ключ.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/aether-st/ASB/releases/latest">Скачать и попробовать 3 дня</a>
+      <a class="btn btn-ghost" href="#tariffs">Выбрать тариф</a>
+    </div>
+    <p class="muted-small">Windows 10/11 и Linux · пробный период без карты · оплата картой через ЮKassa</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="group-head">
+      <h2>Почему не 1С</h2>
+      <span>ASB делался для точек, где бухгалтер не нужен</span>
+    </div>
+    <div class="grid-3">
+      {% for item in site.data.asb_sale.why %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text | strip_newlines }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" id="tariffs">
+  <div class="wrap">
+    <div class="group-head">
+      <h2>Тарифы</h2>
+      <span>лицензия на один компьютер</span>
+    </div>
+    <div class="asb-tariffs">
+      {% for tariff in site.data.payments.tariffs %}
+      <article class="card asb-tariff{% if tariff.best %} asb-tariff-best{% endif %}">
+        {% if tariff.best %}<span class="badge badge-hot">{{ tariff.note }}</span>{% endif %}
+        <p class="asb-tariff-name">{{ tariff.name }}</p>
+        <p class="asb-tariff-price">{{ tariff.price }} ₽</p>
+        <p class="asb-tariff-per">{{ tariff.per_month }} ₽ в месяц</p>
+        {% if tariff.note and tariff.best != true %}<p class="muted-small">{{ tariff.note }}</p>{% endif %}
+        <button class="btn btn-primary" type="button"
+                data-tariff="{{ tariff.code }}"
+                data-tariff-name="{{ tariff.name }}"
+                data-tariff-price="{{ tariff.price }}">Купить</button>
+      </article>
+      {% endfor %}
+    </div>
+    <ul class="checks mt-24">
+      {% for line in site.data.payments.includes %}<li><span>{{ line }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="group-head">
+      <h2>Как купить: три шага</h2>
+      <span>настраивать заранее ничего не нужно</span>
+    </div>
+    <div class="steps steps-compact">
+      <article class="card">
+        <h3>Скачайте и запустите ASB</h3>
+        <p>Пройдите пробный период. На экране активации нажмите на код компьютера
+          вида <code>XXXX-XXXX-XXXX-XXXX</code>, чтобы скопировать его.</p>
+      </article>
+      <article class="card">
+        <h3>Оплатите тариф</h3>
+        <p>Вставьте скопированный код компьютера, укажите почту и оплатите картой.
+          Ключ выпустится автоматически в течение минуты после оплаты.</p>
+      </article>
+      <article class="card">
+        <h3>Вставьте ключ в программу</h3>
+        <p>Ключ придёт на почту и появится на экране активации. Нажмите «Активировать» —
+          интернет для активации не нужен.</p>
+      </article>
+    </div>
+    <p class="muted-small">Оплата не прошла, потеряли ключ, меняете компьютер? Напишите
+      в <a href="{{ site.data.payments.support_telegram }}">Telegram {{ site.data.payments.support_telegram_label }}</a> —
+      решим вручную.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="group-head">
+      <h2>Частые вопросы</h2>
+      <span>о покупке и лицензии</span>
+    </div>
+    <div class="faq">
+      {% for item in site.data.asb_sale.faq %}
+      <details class="card">
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a | strip_newlines }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="asb-modal" id="asb-buy-modal" hidden>
+  <div class="asb-modal-backdrop" data-close="1"></div>
+  <div class="asb-modal-card" role="dialog" aria-modal="true" aria-labelledby="asb-buy-title">
+    <h2 id="asb-buy-title">Оплата лицензии</h2>
+    <p class="muted-small" id="asb-buy-sub">Вставьте код компьютера с экрана активации ASB.</p>
+    <form id="asb-buy-form">
+      <label class="field">
+        <span>Код компьютера</span>
+        <input id="asb-machine" name="machine_code" placeholder="XXXX-XXXX-XXXX-XXXX"
+               autocomplete="off" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span>Почта для ключа</span>
+        <input id="asb-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+      </label>
+      <p class="lead-note warn" id="asb-error" hidden></p>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit" id="asb-submit">Перейти к оплате</button>
+        <button class="btn btn-ghost" type="button" data-close="1">Отмена</button>
+      </div>
+      <p class="muted-small">Оплата картой через ЮKassa, чек придёт на почту.
+        Ключ привяжется к указанному компьютеру — проверьте код перед оплатой.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = {{ site.data.payments.api_base | jsonify }};
+  var modal = document.getElementById('asb-buy-modal');
+  var form = document.getElementById('asb-buy-form');
+  var machineInput = document.getElementById('asb-machine');
+  var emailInput = document.getElementById('asb-email');
+  var errorBox = document.getElementById('asb-error');
+  var submit = document.getElementById('asb-submit');
+  var current = null;
+
+  function openModal(tariff) {
+    current = tariff;
+    document.getElementById('asb-buy-title').textContent =
+      'Оплата: ' + tariff.name + ' — ' + tariff.price + ' ₽';
+    errorBox.hidden = true;
+    modal.hidden = false;
+    machineInput.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+  }
+
+  function showError(text) {
+    errorBox.textContent = text;
+    errorBox.hidden = false;
+  }
+
+  document.querySelectorAll('[data-tariff]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      openModal({
+        code: button.dataset.tariff,
+        name: button.dataset.tariffName,
+        price: button.dataset.tariffPrice,
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-close]').forEach(function (element) {
+    element.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var machine = machineInput.value.trim();
+    if (!/^[A-Za-z2-7]{4}(-?[A-Za-z2-7]{4}){3}$/.test(machine)) {
+      showError('Код компьютера должен выглядеть как XXXX-XXXX-XXXX-XXXX. ' +
+        'Скопируйте его с экрана активации ASB.');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Создаём счёт…';
+    errorBox.hidden = true;
+
+    fetch(API + '/api/invoice', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        tariff: current.code,
+        machine_code: machine,
+        email: emailInput.value.trim(),
+      }),
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.payment_url) {
+          throw new Error(data.error || 'Не удалось создать счёт');
+        }
+        return data;
+      });
+    }).then(function (data) {
+      try { sessionStorage.setItem('asb_order', String(data.order_id)); } catch (error) {}
+      window.location.href = data.payment_url;
+    }).catch(function (error) {
+      showError(error.message + ' Если не получится — напишите в Telegram {{ site.data.payments.support_telegram_label }}.');
+      submit.disabled = false;
+      submit.textContent = 'Перейти к оплате';
+    });
+  });
+})();
+</script>

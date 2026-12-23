@@ -1,0 +1,112 @@
+---
+layout: default
+title: ASB — ваш лицензионный ключ
+description: Страница после оплаты ASB — здесь появляется лицензионный ключ.
+sitemap: false
+---
+<link rel="stylesheet" href="{{ '/asb/buy.css' | relative_url }}">
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">ASB · оплата</p>
+    <h1 id="asb-thanks-title">Проверяем оплату…</h1>
+    <p class="lead" id="asb-thanks-sub">Обычно ключ выпускается в течение минуты. Страница
+      обновляется сама — закрывать её не нужно.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid-2">
+      <article class="card" id="asb-key-card" hidden>
+        <h2>Ваш лицензионный ключ</h2>
+        <p class="muted-small" id="asb-key-note">Копию отправили на почту.</p>
+        <div class="asb-key" id="asb-key"></div>
+        <div class="cta-row">
+          <button class="btn btn-primary" type="button" id="asb-copy">Скопировать ключ</button>
+          <a class="btn btn-ghost" href="/asb/#tariffs">Вернуться к тарифам</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Как активировать</h2>
+        <ol class="checks">
+          <li><span>Откройте ASB — появится экран активации.</span></li>
+          <li><span>Вставьте ключ в поле «У меня уже есть лицензионный ключ».</span></li>
+          <li><span>Нажмите «Активировать». Интернет для активации не нужен.</span></li>
+        </ol>
+        <p class="muted-small">Не появился ключ в течение 10 минут? Напишите в
+          <a href="{{ site.data.payments.support_telegram }}">Telegram {{ site.data.payments.support_telegram_label }}</a>,
+          указав номер заказа <span id="asb-order-id">—</span>.</p>
+        <p class="muted-small">Чек об оплате приходит на почту от ЮKassa. Если программа
+          не подошла — верните деньги в течение 14 дней, написав в Telegram.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var API = {{ site.data.payments.api_base | jsonify }};
+  var params = new URLSearchParams(window.location.search);
+  var orderId = params.get('order');
+  if (!orderId) {
+    try { orderId = sessionStorage.getItem('asb_order'); } catch (error) { orderId = null; }
+  }
+
+  var title = document.getElementById('asb-thanks-title');
+  var sub = document.getElementById('asb-thanks-sub');
+  var keyCard = document.getElementById('asb-key-card');
+  var keyBox = document.getElementById('asb-key');
+  var keyNote = document.getElementById('asb-key-note');
+  var orderLabel = document.getElementById('asb-order-id');
+  var attempts = 0;
+
+  orderLabel.textContent = orderId || '—';
+
+  if (!orderId) {
+    title.textContent = 'Не указан номер заказа';
+    sub.textContent = 'Откройте ссылку из письма об оплате или напишите в Telegram — найдём заказ по почте.';
+    return;
+  }
+
+  function showKey(token, expiresAt) {
+    title.textContent = 'Оплата получена — вот ваш ключ';
+    sub.textContent = 'Ключ действует до ' + String(expiresAt).slice(0, 10) + '. Копию отправили на почту.';
+    keyBox.textContent = token;
+    keyNote.textContent = 'Ключ привязан к вашему компьютеру. Копию отправили на почту.';
+    keyCard.hidden = false;
+  }
+
+  function poll() {
+    fetch(API + '/api/order/' + encodeURIComponent(orderId))
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (data.key) { showKey(data.key, data.expires_at); return; }
+        attempts += 1;
+        if (attempts > 40) {
+          title.textContent = 'Оплата обрабатывается дольше обычного';
+          sub.textContent = 'ЮKassa подтверждает платёж. Ключ придёт на почту, ' +
+            'а эта страница покажет его при обновлении.';
+        }
+      })
+      .catch(function () {
+        sub.textContent = 'Не удалось проверить статус заказа. Попробуем ещё раз через несколько секунд.';
+      });
+  }
+
+  document.getElementById('asb-copy').addEventListener('click', function () {
+    var button = document.getElementById('asb-copy');
+    navigator.clipboard.writeText(keyBox.textContent).then(function () {
+      button.textContent = 'Скопировано ✓';
+      setTimeout(function () { button.textContent = 'Скопировать ключ'; }, 2000);
+    }).catch(function () {
+      window.alert('Скопируйте ключ вручную: выделите текст в рамке.');
+    });
+  });
+
+  poll();
+  setInterval(function () { if (keyCard.hidden) poll(); }, 5000);
+})();
+</script>
