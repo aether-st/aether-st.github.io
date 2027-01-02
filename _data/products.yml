@@ -5,7 +5,9 @@
   items:
     - short: ASB
       name: ASB — учёт для малого бизнеса
-      url: /services/
+      # Куда ведут кнопки покупки: витрина с тарифами и оплатой картой
+      buy_url: /asb/
+      buy_label: Купить лицензию
       repo: "https://github.com/aether-st/ASB"
       release: "https://github.com/aether-st/ASB/releases/latest"
       image: /assets/asb-hero.webp

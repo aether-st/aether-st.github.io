@@ -33,7 +33,8 @@ description: >-
         <div class="cta-row">
           {% if dl %}<button class="btn btn-primary" type="button" data-download="{{ item.short }}">Скачать сборку</button>
           {% elsif item.release %}<a class="btn btn-primary" href="{{ item.release }}">Скачать сборку</a>{% endif %}
-          <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">Внедрение и цены</a>
+          {% if item.buy_url %}<a class="btn btn-primary" href="{{ item.buy_url | relative_url }}">Купить лицензию</a>
+          {% else %}<a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">Внедрение и цены</a>{% endif %}
         </div>
         {% if dl.meta %}<p class="download-meta">{{ dl.meta }}</p>{% endif %}
         <div class="links"><a href="{{ item.repo }}">Репозиторий</a></div>
